@@ -279,19 +279,22 @@ footer ul a:hover{color:#fff}
 .formation-pills button:hover{color:#fff}
 .formation-pills button.active{background:#fdf7f4;color:var(--plum);font-weight:600}
 .formation-pills button:focus-visible,.formation-card:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
-.formation-stage{position:relative;height:480px;perspective:1300px;margin-top:6px}
-.formation-card{position:absolute;left:50%;top:50%;width:148px;aspect-ratio:3/4;margin:0;padding:0;border:none;background:#2b0a1c;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.45);transform:translate(-50%,-50%);transition:transform .85s cubic-bezier(.22,1,.36,1);will-change:transform}
+.formation-stage{position:relative;height:480px;perspective:1300px;margin-top:6px;touch-action:pan-y}
+.formation-card{position:absolute;left:50%;top:50%;width:148px;aspect-ratio:3/4;margin:0;padding:0;border:none;background:transparent;cursor:pointer;transform:translate(-50%,-50%);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .7s ease;will-change:transform}
+.formation-card .fc-inner{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#2b0a1c;box-shadow:0 18px 40px rgba(0,0,0,.45);will-change:transform;transition:box-shadow .35s ease}
+.formation-card.fc-hover .fc-inner{box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(217,176,120,.55)}
 .formation-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .formation-card .fc-label{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(24,3,16,.82));color:#fdf7f4;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-align:left;pointer-events:none}
 .formation-foot{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;padding-top:4px}
 .formation-hint{color:rgba(243,217,228,.75);font-size:.8rem}
-.formation-count{color:var(--gold-soft);font-size:.85rem;font-weight:600;letter-spacing:.18em}
+.formation-count{color:var(--gold-soft);font-size:.85rem;font-weight:600;letter-spacing:.18em;white-space:nowrap;flex:none}
 @media (max-width:640px){
   .formation{padding:14px 12px 12px;border-radius:22px}
   .formation-stage{height:430px}
-  .formation-card{width:106px;border-radius:13px}
+  .formation-card{width:106px}.formation-card .fc-inner{border-radius:13px}
   .formation-title{letter-spacing:.2em}
   .formation-pills button{padding:.4rem .65rem;font-size:.78rem}
+  .hint-cursor{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .formation-card{transition:none}
@@ -359,7 +362,7 @@ footer ul a:hover{color:#fff}
         </div>
         <div class="formation-stage" id="formationStage"></div>
         <div class="formation-foot">
-          <span class="formation-hint">Tap a photo to view</span>
+          <span class="formation-hint"><span class="hint-cursor">Move your cursor to explore &middot; </span>Tap a photo to view</span>
           <span class="formation-count" id="formationCount">01 &mdash; 08</span>
         </div>
       </div>
@@ -799,11 +802,14 @@ document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 
 <script>
-// Formation portfolio panel (hero) — cards reuse photos already on this page
+// Formation portfolio panel (hero) — cards reuse photos already on this page.
+// Layout morph (Flat/Tilt/Ring/Gallery) + entrance stagger + cursor/touch push.
 (function(){
   var stage=document.getElementById('formationStage');
   if(!stage)return;
+  var panel=document.getElementById('formationPanel');
   var countEl=document.getElementById('formationCount');
+  var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var picks=[
     {match:'Bride in golden',label:'Bridal Makeup'},
     {match:'mehndi artwork',label:'Mehndi'},
@@ -825,60 +831,171 @@ document.getElementById('year').textContent=new Date().getFullYear();
     var btn=document.createElement('button');
     btn.type='button';btn.className='formation-card';
     btn.setAttribute('aria-label','View photo: '+p.label);
+    var inner=document.createElement('span');inner.className='fc-inner';
     var im=document.createElement('img');
     im.src=found.src;im.alt=found.alt;im.loading='lazy';im.decoding='async';
     var lab=document.createElement('span');
     lab.className='fc-label';lab.textContent=p.label;
-    btn.appendChild(im);btn.appendChild(lab);
+    inner.appendChild(im);inner.appendChild(lab);
+    btn.appendChild(inner);
     stage.appendChild(btn);
-    cards.push({el:btn,label:p.label,alt:found.alt,src:found.src});
+    cards.push({el:btn,inner:inner,label:p.label,alt:found.alt,src:found.src,
+      bx:0,by:0,bz:1,px:0,py:0,ps:1,pr:0,tx:0,ty:0,ts:1,tr:0});
   });
   var N=cards.length;
   if(!N)return;
   function pad(n){return (n<10?'0':'')+n;}
   countEl.innerHTML='01 &mdash; '+pad(N);
   var current='ring';
+  var entered=reduced;
 
-  function layout(name){
+  function layout(name,entrance){
     current=name;
     var W=stage.clientWidth,H=stage.clientHeight;
     var cw=cards[0].el.offsetWidth,ch=cards[0].el.offsetHeight;
     cards.forEach(function(c,i){
-      var t=(N===1)?0:(i/(N-1))*2-1; // -1..1
-      var x=0,y=0,rz=0,ry=0,s=1,z=i+1;
+      var t=(N===1)?0:(i/(N-1))*2-1;
+      var x=0,y=0,rz=0,ry=0,sc=1,z=i+1;
       if(name==='flat'){
         var spread=Math.max(0,(W-cw)/2-6);
         x=t*spread;
         y=Math.abs(t)*Math.abs(t)*H*0.10-H*0.03;
-        rz=t*7;ry=-t*26;s=1-Math.abs(t)*0.10;z=20-Math.round(Math.abs(t)*10);
+        rz=t*7;ry=-t*26;sc=1-Math.abs(t)*0.10;z=20-Math.round(Math.abs(t)*10);
       }else if(name==='tilt'){
         var spread2=Math.max(0,(W-cw)/2-6);
         x=t*spread2;
         y=t*H*0.20;
-        rz=-9+t*5;ry=-t*20;s=1-Math.abs(t)*0.06;z=i+1;
+        rz=-9+t*5;ry=-t*20;sc=1-Math.abs(t)*0.06;z=i+1;
       }else if(name==='ring'){
         var ang=(i/N)*Math.PI*2-Math.PI/2;
         var rx=Math.max(0,(W-cw)/2-4),ryr=Math.max(0,(H-ch*1.08)/2-6);
         x=Math.cos(ang)*rx;
         y=Math.sin(ang)*ryr;
-        var depth=(Math.sin(ang)+1)/2; // 0 back, 1 front
-        s=0.78+depth*0.30;
+        var depth=(Math.sin(ang)+1)/2;
+        sc=0.78+depth*0.30;
         rz=Math.cos(ang)*10;
         ry=-Math.cos(ang)*24;
         z=10+Math.round(depth*20);
-      }else{ // gallery 4x2
+      }else{
         var cols=4,rows=Math.ceil(N/cols);
         var col=i%cols,row=Math.floor(i/cols);
         var cellW=W/cols;
-        s=Math.min((cellW-12)/cw,1);
+        sc=Math.min((cellW-12)/cw,1);
         x=(col-(cols-1)/2)*cellW;
-        y=(row-(rows-1)/2)*(ch*s+16);
+        y=(row-(rows-1)/2)*(ch*sc+16);
         rz=0;ry=0;z=i+1;
       }
-      c.el.style.zIndex=z;
-      c.el.style.transitionDelay=(i*28)+'ms';
-      c.el.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotateY('+ry.toFixed(1)+'deg) rotateZ('+rz.toFixed(1)+'deg) scale('+s.toFixed(3)+')';
+      c.bx=x;c.by=y;c.bz=z;
+      c.el.style.zIndex=(hovered===c)?60:z;
+      c.el.style.transitionDelay=entrance?(i*60)+'ms':(i*28)+'ms';
+      c.el.style.opacity='1';
+      c.el.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotateY('+ry.toFixed(1)+'deg) rotateZ('+rz.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
     });
+  }
+
+  // Entrance: start collapsed, animate in when panel first visible
+  if(!reduced){
+    cards.forEach(function(c,i){
+      c.el.style.opacity='0';
+      c.el.style.transitionDelay=(i*60)+'ms';
+      c.el.style.transform='translate(-50%,-50%) translate(0px,70px) rotateY('+(i%2?38:-38)+'deg) rotateZ('+(i%2?14:-14)+'deg) scale(.5)';
+    });
+  }
+  var inView=false;
+  function enter(){
+    if(entered)return;entered=true;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){layout(current,true);});});
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        inView=e.isIntersecting;
+        if(inView){enter();kick();}
+      });
+    },{threshold:.25});
+    io.observe(panel);
+  }else{inView=true;enter();}
+
+  // ---- Cursor / touch push ----
+  var pointer=null;      // {x,y} relative to stage centre
+  var hovered=null;
+  var rafId=null;
+  var downPos=null,dragged=false,suppressClick=false;
+
+  function computeTargets(){
+    var W=stage.clientWidth,H=stage.clientHeight;
+    var cw=cards[0].el.offsetWidth,ch=cards[0].el.offsetHeight;
+    var radius=Math.max(150,Math.min(300,W*0.58));
+    var maxPush=Math.max(26,Math.min(52,W*0.11));
+    cards.forEach(function(c){
+      var tx=0,ty=0,ts=1,tr=0;
+      if(pointer&&entered){
+        var dx=c.bx-pointer.x,dy=c.by-pointer.y;
+        var d=Math.sqrt(dx*dx+dy*dy);
+        if(d<radius){
+          var f=1-d/radius;f=f*f*(3-2*f); // smoothstep falloff
+          var inv=d>0.001?1/d:0;
+          var push=f*maxPush;
+          tx=dx*inv*push;ty=dy*inv*push;
+          ts=1+f*0.13;
+          tr=(dx*inv)*f*5;
+          // clamp so card stays inside panel
+          var maxX=Math.max(0,W/2-cw*0.42),maxY=Math.max(0,H/2-ch*0.42);
+          tx=Math.max(-maxX-c.bx,Math.min(maxX-c.bx,tx));
+          ty=Math.max(-maxY-c.by,Math.min(maxY-c.by,ty));
+        }
+      }
+      if(hovered===c)ts*=1.07;
+      c.tx=tx;c.ty=ty;c.ts=ts;c.tr=tr;
+    });
+  }
+  function frame(){
+    rafId=null;
+    if(document.hidden||!inView)return;
+    computeTargets();
+    var moving=false;
+    cards.forEach(function(c){
+      c.px+=(c.tx-c.px)*0.14;
+      c.py+=(c.ty-c.py)*0.14;
+      c.ps+=(c.ts-c.ps)*0.14;
+      c.pr+=(c.tr-c.pr)*0.14;
+      if(Math.abs(c.tx-c.px)>0.08||Math.abs(c.ty-c.py)>0.08||Math.abs(c.ts-c.ps)>0.0015)moving=true;
+      c.inner.style.transform='translate('+c.px.toFixed(2)+'px,'+c.py.toFixed(2)+'px) rotateZ('+c.pr.toFixed(2)+'deg) scale('+c.ps.toFixed(4)+')';
+    });
+    if(moving||pointer)kick();
+  }
+  function kick(){
+    if(reduced||rafId!==null)return;
+    rafId=requestAnimationFrame(frame);
+  }
+  function setPointer(e){
+    var r=stage.getBoundingClientRect();
+    pointer={x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};
+    kick();
+  }
+  if(!reduced){
+    panel.addEventListener('pointermove',function(e){
+      if(e.pointerType==='mouse'){setPointer(e);}
+      else if(downPos){
+        if(Math.abs(e.clientX-downPos.x)+Math.abs(e.clientY-downPos.y)>12)dragged=true;
+        setPointer(e);
+      }
+    });
+    panel.addEventListener('pointerdown',function(e){
+      downPos={x:e.clientX,y:e.clientY};dragged=false;
+      if(e.pointerType!=='mouse')setPointer(e);
+    });
+    function endPointer(e){
+      if(dragged)suppressClick=true;
+      downPos=null;
+      if(e.pointerType!=='mouse'){pointer=null;kick();}
+    }
+    panel.addEventListener('pointerup',endPointer);
+    panel.addEventListener('pointercancel',endPointer);
+    panel.addEventListener('pointerleave',function(){
+      pointer=null;downPos=null;kick();
+    });
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
   }
 
   var pills=document.querySelectorAll('.formation-pills button');
@@ -886,15 +1003,24 @@ document.getElementById('year').textContent=new Date().getFullYear();
     b.addEventListener('click',function(){
       pills.forEach(function(o){o.classList.remove('active');o.setAttribute('aria-selected','false');});
       b.classList.add('active');b.setAttribute('aria-selected','true');
+      entered=true;
       layout(b.dataset.layout);
+      kick();
     });
   });
 
   cards.forEach(function(c,i){
     function show(){countEl.innerHTML=pad(i+1)+' &mdash; '+pad(N);}
-    c.el.addEventListener('mouseenter',show);
+    c.el.addEventListener('mouseenter',function(){
+      show();hovered=c;c.el.classList.add('fc-hover');c.el.style.zIndex=60;kick();
+    });
+    c.el.addEventListener('mouseleave',function(){
+      if(hovered===c)hovered=null;
+      c.el.classList.remove('fc-hover');c.el.style.zIndex=c.bz;kick();
+    });
     c.el.addEventListener('focus',show);
     c.el.addEventListener('click',function(){
+      if(suppressClick){suppressClick=false;return;}
       show();
       if(typeof lb!=='undefined'&&lb){
         lbImg.src=c.src;lbImg.alt=c.alt;lbCap.textContent=c.label+' — One Touch Makeup & Hair Expert';
@@ -908,9 +1034,9 @@ document.getElementById('year').textContent=new Date().getFullYear();
   var resizeTimer;
   window.addEventListener('resize',function(){
     clearTimeout(resizeTimer);
-    resizeTimer=setTimeout(function(){layout(current);},120);
+    resizeTimer=setTimeout(function(){if(entered)layout(current);kick();},120);
   });
-  layout('ring');
+  if(reduced){layout('ring');}
 })();
 </script>
 </body>
