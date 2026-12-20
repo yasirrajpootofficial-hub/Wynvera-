@@ -272,33 +272,65 @@ footer ul a:hover{color:#fff}
 
 /* ===== Formation portfolio panel (hero) ===== */
 .formation{position:relative;background:radial-gradient(120% 90% at 50% 0%,#3d0a24 0%,#240614 55%,#180310 100%);border:1px solid rgba(217,176,120,.35);border-radius:28px;box-shadow:0 24px 60px rgba(92,14,51,.28);padding:18px 18px 14px;overflow:hidden}
-.formation-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:relative;z-index:5}
+.formation-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:relative;z-index:40}
 .formation-title{color:var(--gold-soft);font-size:.72rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase}
+.formation-tools{display:flex;align-items:center;gap:8px}
 .formation-pills{display:flex;gap:4px;background:rgba(255,255,255,.08);border:1px solid rgba(217,176,120,.25);border-radius:999px;padding:4px}
-.formation-pills button{appearance:none;border:none;background:transparent;color:#f3d9e4;font:inherit;font-size:.82rem;font-weight:500;padding:.42rem .85rem;border-radius:999px;cursor:pointer;transition:background .3s,color .3s;min-height:36px}
+.formation-pills button{appearance:none;border:none;background:transparent;color:#f3d9e4;font:inherit;font-size:.82rem;font-weight:500;padding:.42rem .85rem;border-radius:999px;cursor:pointer;transition:background .3s,color .3s;min-height:40px}
 .formation-pills button:hover{color:#fff}
 .formation-pills button.active{background:#fdf7f4;color:var(--plum);font-weight:600}
-.formation-pills button:focus-visible,.formation-card:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
-.formation-stage{position:relative;height:480px;perspective:1300px;margin-top:6px;touch-action:pan-y}
-.formation-card{position:absolute;left:50%;top:50%;width:148px;aspect-ratio:3/4;margin:0;padding:0;border:none;background:transparent;cursor:pointer;transform:translate(-50%,-50%);transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .7s ease;will-change:transform}
-.formation-card .fc-inner{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#2b0a1c;box-shadow:0 18px 40px rgba(0,0,0,.45);will-change:transform;transition:box-shadow .35s ease}
-.formation-card.fc-hover .fc-inner{box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(217,176,120,.55)}
+.formation-pills button:focus-visible,.formation-card:focus-visible,.formation-ctl-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
+.formation-ctl-btn{appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,176,120,.35);background:rgba(255,255,255,.08);color:#f3d9e4;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s;flex:none}
+.formation-ctl-btn:hover{background:rgba(255,255,255,.16);color:#fff}
+.formation-ctl-btn[aria-expanded="true"]{background:#fdf7f4;color:var(--plum)}
+.formation-stage{position:relative;height:500px;perspective:1300px;margin-top:6px;touch-action:pan-y}
+.formation-tilt{position:absolute;inset:0;transform-style:preserve-3d}
+.formation-card{position:absolute;left:50%;top:50%;width:122px;aspect-ratio:3/4;margin:0;padding:0;border:none;background:transparent;cursor:pointer;transform:translate(-50%,-50%);will-change:transform,opacity}
+.formation-card .fc-inner{position:absolute;inset:0;border-radius:15px;overflow:hidden;background:#2b0a1c;box-shadow:0 18px 40px rgba(0,0,0,.45);will-change:transform,filter;transition:box-shadow .35s ease}
+.formation-card.fc-hover .fc-inner{box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(217,176,120,.6)}
+.formation-card.fc-active .fc-inner{box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1.5px rgba(217,176,120,.75)}
 .formation-card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.formation-card .fc-label{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 9px;background:linear-gradient(transparent,rgba(24,3,16,.82));color:#fdf7f4;font-size:.78rem;font-weight:600;letter-spacing:.04em;text-align:left;pointer-events:none}
-.formation-foot{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5;padding-top:4px}
-.formation-hint{color:rgba(243,217,228,.75);font-size:.8rem}
+.formation-card .fc-label{position:absolute;left:0;right:0;bottom:0;padding:20px 9px 8px;background:linear-gradient(transparent,rgba(24,3,16,.85));color:#fdf7f4;font-size:.74rem;font-weight:600;letter-spacing:.04em;text-align:left;pointer-events:none}
+.formation-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:5;padding-top:4px}
+.formation-hint{color:rgba(243,217,228,.75);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
 .formation-count{color:var(--gold-soft);font-size:.85rem;font-weight:600;letter-spacing:.18em;white-space:nowrap;flex:none}
+.formation-controls{position:absolute;top:70px;right:14px;width:238px;max-width:calc(100% - 28px);z-index:50;background:rgba(32,5,20,.92);border:1px solid rgba(217,176,120,.4);border-radius:18px;padding:16px 16px 12px;box-shadow:0 24px 50px rgba(0,0,0,.5);opacity:0;transform:translateY(-8px) scale(.97);pointer-events:none;transition:opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1)}
+.formation-controls.open{opacity:1;transform:none;pointer-events:auto}
+.formation-controls h3{margin:0 0 10px;color:var(--gold-soft);font-size:.7rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase}
+.formation-controls label{display:block;color:#f3d9e4;font-size:.8rem;margin:10px 0 2px}
+.formation-controls label span{float:right;color:var(--gold-soft);font-weight:600}
+.formation-controls input[type=range]{width:100%;height:32px;accent-color:#d9b078;cursor:pointer;margin:0}
+.formation-reset{appearance:none;width:100%;min-height:42px;margin-top:12px;border:1px solid rgba(217,176,120,.45);background:transparent;color:#fdf7f4;font:inherit;font-size:.85rem;font-weight:600;border-radius:999px;cursor:pointer;transition:background .3s}
+.formation-reset:hover{background:rgba(217,176,120,.18)}
+.formation-bubble{position:absolute;left:0;top:0;width:38px;height:38px;border:1.5px solid rgba(253,247,244,.85);border-radius:50%;pointer-events:none;z-index:60;opacity:0;transform:translate(-50%,-50%);transition:opacity .3s ease;box-shadow:0 0 0 1px rgba(36,6,20,.25) inset}
+.formation-bubble::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:var(--gold-soft);transform:translate(-50%,-50%)}
+@media (pointer:fine){
+  .formation{cursor:none}
+  .formation button,.formation input,.formation label{cursor:pointer}
+}
+.formation-detail{position:fixed;inset:0;z-index:200;background:radial-gradient(120% 100% at 50% 0%,#3d0a24 0%,#1c0412 60%,#12020b 100%);display:none;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;text-align:center}
+.formation-detail.open{display:flex;animation:fdIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes fdIn{from{opacity:0}to{opacity:1}}
+.formation-detail figure{margin:0;max-width:min(920px,94vw);animation:fdZoom .65s cubic-bezier(.22,1,.36,1)}
+@keyframes fdZoom{from{opacity:0;transform:scale(.9) translateY(26px)}to{opacity:1;transform:none}}
+.formation-detail img{max-height:66vh;max-width:100%;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.6);object-fit:cover}
+.formation-detail h2{margin:22px 0 6px;color:#fdf7f4;font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:clamp(2rem,6vw,3.4rem);line-height:1.05}
+.formation-detail .fd-meta{color:var(--gold-soft);font-size:.82rem;letter-spacing:.22em;text-transform:uppercase}
+.formation-detail .fd-close{position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(217,176,120,.45);background:rgba(255,255,255,.08);color:#fff;font-size:1.5rem;cursor:pointer;line-height:1}
+.formation-detail .fd-close:hover{background:rgba(255,255,255,.18)}
 @media (max-width:640px){
   .formation{padding:14px 12px 12px;border-radius:22px}
-  .formation-stage{height:430px}
-  .formation-card{width:106px}.formation-card .fc-inner{border-radius:13px}
-  .formation-title{letter-spacing:.2em}
-  .formation-pills button{padding:.4rem .65rem;font-size:.78rem}
-  .hint-cursor{display:none}
+  .formation-stage{height:440px}
+  .formation-card{width:88px}.formation-card .fc-inner{border-radius:12px}
+  .formation-card .fc-label{font-size:.66rem;padding:16px 7px 6px}
+  .formation-title{letter-spacing:.18em}
+  .formation-pills button{padding:.4rem .6rem;font-size:.76rem}
+  .formation-controls{top:118px}
+  .formation-hint{font-size:.68rem}
 }
 @media (prefers-reduced-motion:reduce){
-  .formation-card{transition:none}
-  .formation-pills button{transition:none}
+  .formation-pills button,.formation-controls,.formation-card .fc-inner{transition:none}
+  .formation-detail.open,.formation-detail figure{animation:none}
 }
 </style>
 </head>
@@ -353,18 +385,46 @@ footer ul a:hover{color:#fff}
       <div class="formation" id="formationPanel" aria-label="One Touch selected work portfolio">
         <div class="formation-top">
           <span class="formation-title">Selected Work</span>
-          <div class="formation-pills" role="tablist" aria-label="Portfolio layout">
-            <button type="button" data-layout="flat" role="tab" aria-selected="false">Flat</button>
-            <button type="button" data-layout="tilt" role="tab" aria-selected="false">Tilt</button>
-            <button type="button" data-layout="ring" role="tab" aria-selected="true" class="active">Ring</button>
-            <button type="button" data-layout="gallery" role="tab" aria-selected="false">Gallery</button>
+          <div class="formation-tools">
+            <div class="formation-pills" role="tablist" aria-label="Portfolio layout">
+              <button type="button" data-layout="flat" role="tab" aria-selected="false">Flat</button>
+              <button type="button" data-layout="tilt" role="tab" aria-selected="false">Tilt</button>
+              <button type="button" data-layout="ring" role="tab" aria-selected="true" class="active">Ring</button>
+              <button type="button" data-layout="gallery" role="tab" aria-selected="false">Gallery</button>
+            </div>
+            <button type="button" class="formation-ctl-btn" id="formationCtlBtn" aria-expanded="false" aria-controls="formationControls" aria-label="Formation controls">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="17" r="2.2"/></svg>
+            </button>
           </div>
         </div>
-        <div class="formation-stage" id="formationStage"></div>
-        <div class="formation-foot">
-          <span class="formation-hint"><span class="hint-cursor">Move your cursor to explore &middot; </span>Tap a photo to view</span>
-          <span class="formation-count" id="formationCount">01 &mdash; 08</span>
+        <div class="formation-controls" id="formationControls" aria-label="Formation controls">
+          <h3>Formation</h3>
+          <label for="fcSize">Card Size <span id="fcSizeVal">100%</span></label>
+          <input type="range" id="fcSize" min="70" max="130" step="1" value="100">
+          <label for="fcRadius">Radius <span id="fcRadiusVal">100%</span></label>
+          <input type="range" id="fcRadius" min="65" max="125" step="1" value="100">
+          <label for="fcRotation">Rotation <span id="fcRotationVal">-8&deg;</span></label>
+          <input type="range" id="fcRotation" min="-30" max="30" step="1" value="-8">
+          <label for="fcPushR">Push Radius <span id="fcPushRVal">240</span></label>
+          <input type="range" id="fcPushR" min="80" max="380" step="2" value="240">
+          <label for="fcPushS">Push Strength <span id="fcPushSVal">52</span></label>
+          <input type="range" id="fcPushS" min="0" max="100" step="1" value="52">
+          <button type="button" class="formation-reset" id="formationReset">Reset</button>
         </div>
+        <div class="formation-stage" id="formationStage"><div class="formation-tilt" id="formationTilt"></div></div>
+        <div class="formation-foot">
+          <span class="formation-hint" id="formationHint">Scroll to explore &middot; tap a photo to view</span>
+          <span class="formation-count" id="formationCount">01 &mdash; 16</span>
+        </div>
+        <div class="formation-bubble" id="formationBubble" aria-hidden="true"></div>
+      </div>
+      <div class="formation-detail" id="formationDetail" role="dialog" aria-modal="true" aria-label="Photo detail">
+        <button type="button" class="fd-close" id="fdClose" aria-label="Close">&times;</button>
+        <figure>
+          <img id="fdImg" alt="">
+          <h2 id="fdTitle"></h2>
+          <p class="fd-meta" id="fdMeta"></p>
+        </figure>
       </div>
     </div>
   </div>
@@ -802,23 +862,39 @@ document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 
 <script>
-// Formation portfolio panel (hero) — cards reuse photos already on this page.
-// Layout morph (Flat/Tilt/Ring/Gallery) + entrance stagger + cursor/touch push.
+// Formation portfolio panel (hero) — Motion Formation style experience.
+// 16 cards reusing photos already on this page. Layout morph
+// (Flat/Tilt/Ring/Gallery) + entrance stagger + cursor push + bubble
+// cursor + scroll/drag rotation with inertia + controls + detail view.
 (function(){
   var stage=document.getElementById('formationStage');
-  if(!stage)return;
+  var tilt=document.getElementById('formationTilt');
+  if(!stage||!tilt)return;
   var panel=document.getElementById('formationPanel');
   var countEl=document.getElementById('formationCount');
+  var hintEl=document.getElementById('formationHint');
+  var bubble=document.getElementById('formationBubble');
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer=window.matchMedia&&window.matchMedia('(pointer: fine)').matches;
+  if(hintEl&&!finePointer)hintEl.innerHTML='Drag to explore &middot; tap a photo to view';
+
   var picks=[
     {match:'Bride in golden',label:'Bridal Makeup'},
-    {match:'mehndi artwork',label:'Mehndi'},
+    {match:'Bride and groom',label:'Wedding Day'},
+    {match:'Detailed mehndi artwork',label:'Mehndi'},
+    {match:'Bridal mehndi design',label:'Bridal Mehndi'},
     {match:'wavy styled hair',label:'Hair Styling'},
-    {match:'caramel highlights',label:'Hair Colour'},
     {match:'straight shiny hair',label:'Sleek Hair'},
+    {match:'Hair with caramel highlights',label:'Hair Colour'},
+    {match:'Glossy hair with caramel',label:'Glossy Highlights'},
     {match:'Makeup stations with mirrors',label:'The Studio'},
-    {match:'Vanity mirror',label:'Inside One Touch'},
-    {match:'Exterior of One Touch',label:'Visit Us'}
+    {match:'Vanity mirror with lights',label:'Inside One Touch'},
+    {match:'Vanity station with mirror lights',label:'Makeup Station'},
+    {match:'Exterior of One Touch',label:'Visit Us'},
+    {match:'salon front in Farid Town',label:'One Touch Sahiwal'},
+    {match:'salon entrance, Farid Town',label:'Farid Town'},
+    {match:'Bride in golden',label:'Bridal Look',pos:'50% 12%'},
+    {match:'Detailed mehndi artwork',label:'Mehndi Detail',pos:'50% 88%'}
   ];
   var allImgs=Array.prototype.slice.call(document.querySelectorAll('img'));
   var cards=[];
@@ -834,77 +910,165 @@ document.getElementById('year').textContent=new Date().getFullYear();
     var inner=document.createElement('span');inner.className='fc-inner';
     var im=document.createElement('img');
     im.src=found.src;im.alt=found.alt;im.loading='lazy';im.decoding='async';
+    if(p.pos)im.style.objectPosition=p.pos;
     var lab=document.createElement('span');
     lab.className='fc-label';lab.textContent=p.label;
     inner.appendChild(im);inner.appendChild(lab);
     btn.appendChild(inner);
-    stage.appendChild(btn);
+    tilt.appendChild(btn);
     cards.push({el:btn,inner:inner,label:p.label,alt:found.alt,src:found.src,
-      bx:0,by:0,bz:1,px:0,py:0,ps:1,pr:0,tx:0,ty:0,ts:1,tr:0});
+      x:0,y:80,rz:0,ry:0,sc:.5,op:0,dim:0,          // current (entrance start)
+      tx:0,ty:0,trz:0,try_:0,tsc:1,top:1,tdim:1,     // targets
+      px:0,py:0,ps:1,pr:0,ptx:0,pty:0,pts:1,ptr:0,  // push (inner)
+      z:1,delay:0});
   });
   var N=cards.length;
   if(!N)return;
   function pad(n){return (n<10?'0':'')+n;}
-  countEl.innerHTML='01 &mdash; '+pad(N);
-  var current='ring';
-  var entered=reduced;
+  function mod(a,n){return ((a%n)+n)%n;}
 
-  function layout(name,entrance){
-    current=name;
+  var DEFAULTS={size:100,radius:100,rotation:-8,pushR:240,pushS:52};
+  var params={size:100,radius:100,rotation:-8,pushR:240,pushS:52};
+  var current='ring';
+  var rot=0,rotT=0,vel=0;
+  var entered=reduced,inView=false,hovered=null,pointer=null;
+  var activeIdx=0,shownIdx=-1;
+  var startTime=0;
+
+  function targets(){
     var W=stage.clientWidth,H=stage.clientHeight;
     var cw=cards[0].el.offsetWidth,ch=cards[0].el.offsetHeight;
+    var sizeK=params.size/100,radK=params.radius/100;
+    activeIdx=mod(Math.round(-rot),N);
     cards.forEach(function(c,i){
-      var t=(N===1)?0:(i/(N-1))*2-1;
-      var x=0,y=0,rz=0,ry=0,sc=1,z=i+1;
-      if(name==='flat'){
-        var spread=Math.max(0,(W-cw)/2-6);
-        x=t*spread;
-        y=Math.abs(t)*Math.abs(t)*H*0.10-H*0.03;
-        rz=t*7;ry=-t*26;sc=1-Math.abs(t)*0.10;z=20-Math.round(Math.abs(t)*10);
-      }else if(name==='tilt'){
-        var spread2=Math.max(0,(W-cw)/2-6);
-        x=t*spread2;
-        y=t*H*0.20;
-        rz=-9+t*5;ry=-t*20;sc=1-Math.abs(t)*0.06;z=i+1;
-      }else if(name==='ring'){
-        var ang=(i/N)*Math.PI*2-Math.PI/2;
-        var rx=Math.max(0,(W-cw)/2-4),ryr=Math.max(0,(H-ch*1.08)/2-6);
-        x=Math.cos(ang)*rx;
-        y=Math.sin(ang)*ryr;
+      var o=mod(i+rot+N/2,N)-N/2;      // centred offset -N/2..N/2
+      var u=o/(N/2);                    // -1..1
+      var x=0,y=0,rz=0,ry=0,sc=1,op=1,dim=1,z=i+1;
+      if(current==='ring'){
+        var ang=(o/N)*Math.PI*2+Math.PI/2;
+        var rx=Math.min(Math.max(0,(W-cw*0.62)/2-2)*radK,W/2-cw*0.30);
+        var ryr=Math.min(Math.max(0,(H-ch*0.72)/2-4)*radK,H/2-ch*0.30);
+        x=Math.cos(ang)*rx;y=Math.sin(ang)*ryr;
         var depth=(Math.sin(ang)+1)/2;
-        sc=0.78+depth*0.30;
-        rz=Math.cos(ang)*10;
-        ry=-Math.cos(ang)*24;
-        z=10+Math.round(depth*20);
-      }else{
+        sc=(0.60+depth*0.52)*sizeK;
+        op=0.40+depth*0.60;
+        dim=0.45+depth*0.55;
+        rz=Math.cos(ang)*11;ry=-Math.cos(ang)*26;
+        z=10+Math.round(depth*30);
+      }else if(current==='flat'){
+        var spread=Math.min(Math.max(0,(W-cw*0.7)/2-4)*radK,W/2-cw*0.32);
+        x=u*spread;
+        y=Math.abs(u)*Math.abs(u)*H*0.13-H*0.045;
+        sc=(1.14-Math.abs(u)*0.48)*sizeK;
+        op=1-Math.pow(Math.abs(u),3)*0.6;
+        dim=1-Math.abs(u)*0.45;
+        rz=u*8;ry=-u*30;
+        z=40-Math.round(Math.abs(u)*30);
+      }else if(current==='tilt'){
+        var spread2=Math.min(Math.max(0,(W-cw*0.7)/2-4)*radK,W/2-cw*0.32);
+        x=u*spread2;
+        y=u*H*0.23;
+        sc=(1.12-Math.abs(u)*0.42)*sizeK;
+        op=1-Math.pow(Math.abs(u),3)*0.55;
+        dim=1-Math.abs(u)*0.4;
+        rz=-10+u*6;ry=-u*22;
+        z=40-Math.round(Math.abs(u)*30);
+      }else{ // gallery grid, scroll cycles the active card
         var cols=4,rows=Math.ceil(N/cols);
         var col=i%cols,row=Math.floor(i/cols);
-        var cellW=W/cols;
-        sc=Math.min((cellW-12)/cw,1);
-        x=(col-(cols-1)/2)*cellW;
-        y=(row-(rows-1)/2)*(ch*sc+16);
-        rz=0;ry=0;z=i+1;
+        var fit=Math.min((W/cols-10)/cw,(H/rows-10)/ch,1.05);
+        sc=fit*sizeK;
+        x=(col-(cols-1)/2)*(W/cols);
+        y=(row-(rows-1)/2)*(H/rows);
+        op=(i===activeIdx)?1:0.82;
+        dim=(i===activeIdx)?1:0.8;
+        if(i===activeIdx){sc*=1.1;z=50;}
       }
-      c.bx=x;c.by=y;c.bz=z;
-      c.el.style.zIndex=(hovered===c)?60:z;
-      c.el.style.transitionDelay=entrance?(i*60)+'ms':(i*28)+'ms';
-      c.el.style.opacity='1';
-      c.el.style.transform='translate(-50%,-50%) translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) rotateY('+ry.toFixed(1)+'deg) rotateZ('+rz.toFixed(1)+'deg) scale('+sc.toFixed(3)+')';
+      c.tx=x;c.ty=y;c.trz=rz;c.try_=ry;c.tsc=sc;c.top=op;c.tdim=dim;c.z=z;
+      c.el.style.zIndex=(hovered===c)?80:z;
+      c.el.classList.toggle('fc-active',i===activeIdx&&current==='gallery');
+    });
+    if(!hovered&&shownIdx!==activeIdx){
+      shownIdx=activeIdx;
+      countEl.innerHTML=pad(activeIdx+1)+' &mdash; '+pad(N);
+    }
+  }
+
+  function pushTargets(){
+    var W=stage.clientWidth,H=stage.clientHeight;
+    var cw=cards[0].el.offsetWidth,ch=cards[0].el.offsetHeight;
+    cards.forEach(function(c){
+      var tx=0,ty=0,ts=1,tr=0;
+      if(pointer&&entered&&params.pushS>0){
+        var dx=c.x-pointer.x,dy=c.y-pointer.y;
+        var d=Math.sqrt(dx*dx+dy*dy);
+        var radius=params.pushR;
+        if(d<radius){
+          var f=1-d/radius;f=f*f*(3-2*f);
+          var inv=d>0.001?1/d:0;
+          var push=f*params.pushS;
+          tx=dx*inv*push;ty=dy*inv*push;
+          ts=1+f*0.14;tr=(dx*inv)*f*5;
+          var maxX=Math.max(0,W/2-cw*0.40),maxY=Math.max(0,H/2-ch*0.40);
+          tx=Math.max(-maxX-c.x,Math.min(maxX-c.x,tx));
+          ty=Math.max(-maxY-c.y,Math.min(maxY-c.y,ty));
+        }
+      }
+      if(hovered===c)ts*=1.07;
+      c.ptx=tx;c.pty=ty;c.pts=ts;c.ptr=tr;
     });
   }
 
-  // Entrance: start collapsed, animate in when panel first visible
-  if(!reduced){
+  var rafId=null,bx=0,by=0,btx=0,bty=0,bsc=1,btsc=1;
+  function frame(now){
+    rafId=null;
+    if(document.hidden||!inView)return;
+    // rotation inertia / damping
+    if(Math.abs(vel)>0.0004){rotT+=vel;vel*=0.94;}
+    rot+=(rotT-rot)*(reduced?1:0.085);
+    if(Math.abs(rotT-rot)<0.0004)rot=rotT;
+    targets();pushTargets();
+    var moving=Math.abs(rotT-rot)>0.0004||Math.abs(vel)>0.0004;
     cards.forEach(function(c,i){
-      c.el.style.opacity='0';
-      c.el.style.transitionDelay=(i*60)+'ms';
-      c.el.style.transform='translate(-50%,-50%) translate(0px,70px) rotateY('+(i%2?38:-38)+'deg) rotateZ('+(i%2?14:-14)+'deg) scale(.5)';
+      var k=reduced?1:0.09;
+      if(!entered||now<startTime+c.delay){k=0;}
+      c.x+=(c.tx-c.x)*k;c.y+=(c.ty-c.y)*k;
+      c.rz+=(c.trz-c.rz)*k;c.ry+=(c.try_-c.ry)*k;
+      c.sc+=(c.tsc-c.sc)*k;c.op+=(c.top-c.op)*k;c.dim+=(c.tdim-c.dim)*k;
+      c.px+=(c.ptx-c.px)*0.14;c.py+=(c.pty-c.py)*0.14;
+      c.ps+=(c.pts-c.ps)*0.14;c.pr+=(c.ptr-c.pr)*0.14;
+      if(Math.abs(c.tx-c.x)>0.15||Math.abs(c.ty-c.y)>0.15||Math.abs(c.tsc-c.sc)>0.002||
+         Math.abs(c.ptx-c.px)>0.1||Math.abs(c.pty-c.py)>0.1)moving=true;
+      c.el.style.transform='translate(-50%,-50%) translate('+c.x.toFixed(1)+'px,'+c.y.toFixed(1)+'px) rotateY('+c.ry.toFixed(1)+'deg) rotateZ('+c.rz.toFixed(1)+'deg) scale('+c.sc.toFixed(3)+')';
+      c.el.style.opacity=c.op.toFixed(3);
+      c.inner.style.transform='translate('+c.px.toFixed(2)+'px,'+c.py.toFixed(2)+'px) rotateZ('+c.pr.toFixed(2)+'deg) scale('+c.ps.toFixed(4)+')';
+      var blur=reduced?0:(1-c.dim)*2.2;
+      c.inner.style.filter='brightness('+c.dim.toFixed(3)+')'+(blur>0.15?' blur('+blur.toFixed(2)+'px)':'');
     });
+    // bubble cursor follow
+    if(finePointer&&!reduced){
+      bx+=(btx-bx)*0.22;by+=(bty-by)*0.22;bsc+=(btsc-bsc)*0.18;
+      bubble.style.transform='translate('+(bx-19).toFixed(1)+'px,'+(by-19).toFixed(1)+'px) scale('+bsc.toFixed(3)+')';
+      if(Math.abs(btx-bx)>0.2||Math.abs(bty-by)>0.2)moving=true;
+    }
+    if(moving||pointer||!entered)kick();
   }
-  var inView=false;
+  function kick(){
+    if(rafId!==null)return;
+    rafId=requestAnimationFrame(frame);
+  }
+  function applyTilt(){
+    tilt.style.transform='rotateX('+params.rotation+'deg)';
+  }
+  applyTilt();
+  cards.forEach(function(c,i){c.delay=i*60;c.rz=(i%2?14:-14);c.ry=(i%2?38:-38);});
+  if(reduced){
+    cards.forEach(function(c){c.y=0;c.sc=1;c.op=1;c.dim=1;c.rz=0;c.ry=0;});
+  }
   function enter(){
-    if(entered)return;entered=true;
-    requestAnimationFrame(function(){requestAnimationFrame(function(){layout(current,true);});});
+    if(entered&&startTime)return;
+    entered=true;startTime=performance.now();
+    kick();
   }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){
@@ -912,131 +1076,161 @@ document.getElementById('year').textContent=new Date().getFullYear();
         inView=e.isIntersecting;
         if(inView){enter();kick();}
       });
-    },{threshold:.25});
+    },{threshold:.2});
     io.observe(panel);
   }else{inView=true;enter();}
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
 
-  // ---- Cursor / touch push ----
-  var pointer=null;      // {x,y} relative to stage centre
-  var hovered=null;
-  var rafId=null;
-  var downPos=null,dragged=false,suppressClick=false;
-
-  function computeTargets(){
-    var W=stage.clientWidth,H=stage.clientHeight;
-    var cw=cards[0].el.offsetWidth,ch=cards[0].el.offsetHeight;
-    var radius=Math.max(150,Math.min(300,W*0.58));
-    var maxPush=Math.max(26,Math.min(52,W*0.11));
-    cards.forEach(function(c){
-      var tx=0,ty=0,ts=1,tr=0;
-      if(pointer&&entered){
-        var dx=c.bx-pointer.x,dy=c.by-pointer.y;
-        var d=Math.sqrt(dx*dx+dy*dy);
-        if(d<radius){
-          var f=1-d/radius;f=f*f*(3-2*f); // smoothstep falloff
-          var inv=d>0.001?1/d:0;
-          var push=f*maxPush;
-          tx=dx*inv*push;ty=dy*inv*push;
-          ts=1+f*0.13;
-          tr=(dx*inv)*f*5;
-          // clamp so card stays inside panel
-          var maxX=Math.max(0,W/2-cw*0.42),maxY=Math.max(0,H/2-ch*0.42);
-          tx=Math.max(-maxX-c.bx,Math.min(maxX-c.bx,tx));
-          ty=Math.max(-maxY-c.by,Math.min(maxY-c.by,ty));
-        }
-      }
-      if(hovered===c)ts*=1.07;
-      c.tx=tx;c.ty=ty;c.ts=ts;c.tr=tr;
-    });
-  }
-  function frame(){
-    rafId=null;
-    if(document.hidden||!inView)return;
-    computeTargets();
-    var moving=false;
-    cards.forEach(function(c){
-      c.px+=(c.tx-c.px)*0.14;
-      c.py+=(c.ty-c.py)*0.14;
-      c.ps+=(c.ts-c.ps)*0.14;
-      c.pr+=(c.tr-c.pr)*0.14;
-      if(Math.abs(c.tx-c.px)>0.08||Math.abs(c.ty-c.py)>0.08||Math.abs(c.ts-c.ps)>0.0015)moving=true;
-      c.inner.style.transform='translate('+c.px.toFixed(2)+'px,'+c.py.toFixed(2)+'px) rotateZ('+c.pr.toFixed(2)+'deg) scale('+c.ps.toFixed(4)+')';
-    });
-    if(moving||pointer)kick();
-  }
-  function kick(){
-    if(reduced||rafId!==null)return;
-    rafId=requestAnimationFrame(frame);
-  }
+  // ---- Pointer: push + drag rotate + bubble ----
+  var downPos=null,lastX=0,dragged=false,suppressClick=false,dragVel=0;
   function setPointer(e){
     var r=stage.getBoundingClientRect();
     pointer={x:e.clientX-r.left-r.width/2,y:e.clientY-r.top-r.height/2};
+    var pr=panel.getBoundingClientRect();
+    btx=e.clientX-pr.left;bty=e.clientY-pr.top;
+    if(bubble.style.opacity!=='1'&&finePointer&&!reduced){bx=btx;by=bty;bubble.style.opacity='1';}
     kick();
   }
-  if(!reduced){
-    panel.addEventListener('pointermove',function(e){
-      if(e.pointerType==='mouse'){setPointer(e);}
-      else if(downPos){
-        if(Math.abs(e.clientX-downPos.x)+Math.abs(e.clientY-downPos.y)>12)dragged=true;
-        setPointer(e);
+  panel.addEventListener('pointermove',function(e){
+    if(e.pointerType==='mouse'){
+      setPointer(e);
+      if(downPos){
+        var dx=e.clientX-lastX;lastX=e.clientX;
+        if(Math.abs(e.clientX-downPos.x)+Math.abs(e.clientY-downPos.y)>8)dragged=true;
+        if(dragged&&!reduced){rotT-=dx*0.011;dragVel=-dx*0.011;kick();}
       }
-    });
-    panel.addEventListener('pointerdown',function(e){
-      downPos={x:e.clientX,y:e.clientY};dragged=false;
-      if(e.pointerType!=='mouse')setPointer(e);
-    });
-    function endPointer(e){
-      if(dragged)suppressClick=true;
-      downPos=null;
-      if(e.pointerType!=='mouse'){pointer=null;kick();}
+    }else if(downPos){
+      var dx2=e.clientX-lastX;lastX=e.clientX;
+      if(Math.abs(e.clientX-downPos.x)+Math.abs(e.clientY-downPos.y)>12)dragged=true;
+      if(dragged&&!reduced){rotT-=dx2*0.013;dragVel=-dx2*0.013;}
+      setPointer(e);
     }
-    panel.addEventListener('pointerup',endPointer);
-    panel.addEventListener('pointercancel',endPointer);
-    panel.addEventListener('pointerleave',function(){
-      pointer=null;downPos=null;kick();
-    });
-    document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+  });
+  panel.addEventListener('pointerdown',function(e){
+    if(e.target.closest('.formation-controls')||e.target.closest('.formation-pills')||e.target.closest('.formation-ctl-btn'))return;
+    downPos={x:e.clientX,y:e.clientY};lastX=e.clientX;dragged=false;dragVel=0;vel=0;
+    if(e.pointerType!=='mouse')setPointer(e);
+  });
+  function endPointer(e){
+    if(dragged){suppressClick=true;if(!reduced)vel=dragVel*0.55;}
+    downPos=null;
+    if(e.pointerType!=='mouse'){pointer=null;}
+    kick();
   }
+  panel.addEventListener('pointerup',endPointer);
+  panel.addEventListener('pointercancel',endPointer);
+  panel.addEventListener('pointerleave',function(){
+    pointer=null;downPos=null;bubble.style.opacity='0';kick();
+  });
 
-  var pills=document.querySelectorAll('.formation-pills button');
+  // ---- Scroll to explore ----
+  panel.addEventListener('wheel',function(e){
+    if(reduced)return;
+    if(e.target.closest('.formation-controls'))return;
+    e.preventDefault();
+    var d=Math.max(-120,Math.min(120,e.deltaY));
+    rotT+=d*0.0045;vel=0;entered=true;
+    kick();
+  },{passive:false});
+
+  // ---- Layout pills ----
+  var pills=panel.querySelectorAll('.formation-pills button');
   pills.forEach(function(b){
     b.addEventListener('click',function(){
       pills.forEach(function(o){o.classList.remove('active');o.setAttribute('aria-selected','false');});
       b.classList.add('active');b.setAttribute('aria-selected','true');
-      entered=true;
-      layout(b.dataset.layout);
+      current=b.dataset.layout;entered=true;
+      if(reduced){targets();cards.forEach(function(c){c.x=c.tx;c.y=c.ty;c.sc=c.tsc;c.op=c.top;c.dim=c.tdim;c.rz=c.trz;c.ry=c.try_;});}
       kick();
     });
   });
 
+  // ---- Controls ----
+  var ctlBtn=document.getElementById('formationCtlBtn');
+  var ctl=document.getElementById('formationControls');
+  if(ctlBtn&&ctl){
+    ctlBtn.addEventListener('click',function(){
+      var open=ctl.classList.toggle('open');
+      ctlBtn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  }
+  function bindSlider(id,key,valId,fmt){
+    var el=document.getElementById(id),val=document.getElementById(valId);
+    if(!el)return;
+    el.addEventListener('input',function(){
+      params[key]=parseFloat(el.value);
+      if(val)val.innerHTML=fmt(params[key]);
+      if(key==='rotation')applyTilt();
+      entered=true;kick();
+    });
+  }
+  bindSlider('fcSize','size','fcSizeVal',function(v){return v+'%';});
+  bindSlider('fcRadius','radius','fcRadiusVal',function(v){return v+'%';});
+  bindSlider('fcRotation','rotation','fcRotationVal',function(v){return v+'&deg;';});
+  bindSlider('fcPushR','pushR','fcPushRVal',function(v){return v;});
+  bindSlider('fcPushS','pushS','fcPushSVal',function(v){return v;});
+  var resetBtn=document.getElementById('formationReset');
+  if(resetBtn)resetBtn.addEventListener('click',function(){
+    params={size:DEFAULTS.size,radius:DEFAULTS.radius,rotation:DEFAULTS.rotation,pushR:DEFAULTS.pushR,pushS:DEFAULTS.pushS};
+    rotT=0;vel=0;applyTilt();
+    [['fcSize','fcSizeVal','%'],['fcRadius','fcRadiusVal','%'],['fcRotation','fcRotationVal','&deg;'],['fcPushR','fcPushRVal',''],['fcPushS','fcPushSVal','']].forEach(function(t){
+      var el=document.getElementById(t[0]),val=document.getElementById(t[1]);
+      var key={fcSize:'size',fcRadius:'radius',fcRotation:'rotation',fcPushR:'pushR',fcPushS:'pushS'}[t[0]];
+      if(el)el.value=params[key];
+      if(val)val.innerHTML=params[key]+t[2];
+    });
+    entered=true;kick();
+  });
+
+  // ---- Detail view ----
+  var detail=document.getElementById('formationDetail');
+  var fdImg=document.getElementById('fdImg'),fdTitle=document.getElementById('fdTitle'),
+      fdMeta=document.getElementById('fdMeta'),fdClose=document.getElementById('fdClose');
+  var lastFocus=null;
+  function openDetail(c,i){
+    if(!detail)return;
+    lastFocus=document.activeElement;
+    fdImg.src=c.src;fdImg.alt=c.alt;
+    fdTitle.textContent=c.label;
+    fdMeta.innerHTML='One Touch Makeup &amp; Hair Expert &middot; Farid Town, Sahiwal &middot; '+pad(i+1)+' / '+pad(N);
+    detail.classList.add('open');
+    document.body.style.overflow='hidden';
+    if(fdClose)fdClose.focus();
+  }
+  function closeDetail(){
+    if(!detail)return;
+    detail.classList.remove('open');
+    document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus)lastFocus.focus();
+  }
+  if(fdClose)fdClose.addEventListener('click',closeDetail);
+  if(detail)detail.addEventListener('click',function(e){if(e.target===detail)closeDetail();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&detail&&detail.classList.contains('open'))closeDetail();
+  });
+
   cards.forEach(function(c,i){
-    function show(){countEl.innerHTML=pad(i+1)+' &mdash; '+pad(N);}
+    function show(){shownIdx=i;countEl.innerHTML=pad(i+1)+' &mdash; '+pad(N);}
     c.el.addEventListener('mouseenter',function(){
-      show();hovered=c;c.el.classList.add('fc-hover');c.el.style.zIndex=60;kick();
+      show();hovered=c;c.el.classList.add('fc-hover');btsc=1.7;kick();
     });
     c.el.addEventListener('mouseleave',function(){
       if(hovered===c)hovered=null;
-      c.el.classList.remove('fc-hover');c.el.style.zIndex=c.bz;kick();
+      c.el.classList.remove('fc-hover');btsc=1;kick();
     });
     c.el.addEventListener('focus',show);
     c.el.addEventListener('click',function(){
       if(suppressClick){suppressClick=false;return;}
-      show();
-      if(typeof lb!=='undefined'&&lb){
-        lbImg.src=c.src;lbImg.alt=c.alt;lbCap.textContent=c.label+' — One Touch Makeup & Hair Expert';
-        lb.classList.add('open');document.body.style.overflow='hidden';
-        var closeBtn=document.getElementById('lbClose');
-        if(closeBtn)closeBtn.focus();
-      }
+      show();openDetail(c,i);
     });
   });
 
   var resizeTimer;
   window.addEventListener('resize',function(){
     clearTimeout(resizeTimer);
-    resizeTimer=setTimeout(function(){if(entered)layout(current);kick();},120);
+    resizeTimer=setTimeout(kick,120);
   });
-  if(reduced){layout('ring');}
+  targets();kick();
 })();
 </script>
 </body>
