@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Mart — Bagisto Demo Store (Concept Preview)</title>
+<meta name="description" content="Interactive demo concept of a Bagisto-style eCommerce storefront for Pakistan: products in PKR, cart, Cash on Delivery checkout and admin preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--navy:#0b1f3a;--navy2:#122c52;--gold:#c9a227;--gold2:#e6c65a;--bg:#f6f7f9;--card:#fff;--ink:#16233a;--mut:#64748b;--line:#e5e9f0;--green:#15803d;--red:#dc2626;--radius:16px}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--navy);color:#dbe6f5;font-size:12.5px;padding:7px 0;text-align:center}
+.topbar b{color:var(--gold2)}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:14px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;color:var(--navy);white-space:nowrap}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--navy2));display:grid;place-items:center;color:var(--gold2);font-size:19px}
+.logo small{display:block;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:.14em;text-transform:uppercase}
+.search{flex:1;display:flex;align-items:center;gap:8px;background:#eef1f6;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-width:0}
+.search input{border:0;background:transparent;outline:0;font-size:14px;width:100%;font-family:inherit}
+.hbtns{display:flex;gap:8px;align-items:center}
+.hbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13.5px;color:var(--navy);position:relative;white-space:nowrap}
+.hbtn.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.cartcount{position:absolute;top:-7px;right:-5px;background:var(--gold);color:var(--navy);font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
+nav.cats{display:flex;gap:8px;padding:0 0 12px;overflow-x:auto;scrollbar-width:none}
+nav.cats::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:13.5px;color:var(--mut);white-space:nowrap}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hero{background:radial-gradient(900px 420px at 85% -10%,#2a4a7f 0%,transparent 60%),linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;margin:18px 0;padding:34px 28px;position:relative;overflow:hidden}
+.hero .kicker{color:var(--gold2);font-weight:800;letter-spacing:.18em;font-size:11.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(27px,4.6vw,44px);line-height:1.12;font-weight:900;margin:10px 0;max-width:620px}
+.hero h1 span{color:var(--gold2)}
+.hero p{color:#c7d5ea;max-width:560px;font-size:15px;line-height:1.6}
+.hero .cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 24px;font-weight:800;font-size:14.5px}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.perks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 4px}
+.perk{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;display:flex;gap:11px;align-items:flex-start}
+.perk .ic{font-size:21px}
+.perk b{font-size:13.5px;display:block}
+.perk span{font-size:12px;color:var(--mut);line-height:1.45;display:block;margin-top:2px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:30px 0 14px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(20px,3vw,27px);font-weight:900;color:var(--navy)}
+.sec-head p{color:var(--mut);font-size:13.5px;margin-top:3px}
+select.sort{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;font-family:inherit;font-weight:600;font-size:13.5px;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,31,58,.12)}
+.tile{aspect-ratio:4/3;display:grid;place-items:center;position:relative}
+.tile svg{width:46%;height:46%}
+.badge{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}
+.badge.new{background:var(--green)}
+.cbody{padding:13px 14px 15px;display:flex;flex-direction:column;gap:5px;flex:1}
+.ccat{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.cname{font-weight:700;font-size:14.5px;line-height:1.35}
+.cdesc{font-size:12.5px;color:var(--mut);line-height:1.5;flex:1}
+.price{display:flex;align-items:baseline;gap:8px;margin-top:4px}
+.price b{font-size:17px;color:var(--navy)}
+.price s{color:#94a3b8;font-size:13px}
+.cbtns{display:flex;gap:8px;margin-top:9px}
+.add{flex:1;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:11px;font-weight:800;font-size:13.5px}
+.add:active{background:var(--gold);color:var(--navy)}
+.view{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 14px;font-weight:700;font-size:13.5px;color:var(--navy)}
+.empty{grid-column:1/-1;text-align:center;padding:44px 16px;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+/* Admin preview */
+.admin{background:var(--navy);border-radius:22px;color:#fff;padding:28px;margin:36px 0}
+.admin h2{font-size:clamp(20px,3vw,26px);font-weight:900}
+.admin .sub{color:#b9c9e2;font-size:13.5px;margin:6px 0 20px;line-height:1.6;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}
+.stat span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#9fb4d4;font-weight:700}
+.stat b{display:block;font-size:24px;margin-top:6px}
+.stat em{font-style:normal;font-size:12px;color:var(--gold2)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:13.5px}
+th{text-align:left;color:#9fb4d4;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.16)}
+td{padding:11px 8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.pill{font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(230,198,90,.18);color:var(--gold2)}
+.pill.ok{background:rgba(74,222,128,.16);color:#4ade80}
+.tblwrap{overflow-x:auto}
+footer{background:#fff;border-top:1px solid var(--line);margin-top:40px;padding:30px 0 96px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
+footer h4{font-size:14px;color:var(--navy);margin-bottom:10px}
+footer p,footer li{font-size:13px;color:var(--mut);line-height:1.7;list-style:none}
+.honest{margin-top:22px;background:#fff8e6;border:1px solid #f0dfae;color:#7a5c00;border-radius:12px;padding:13px 16px;font-size:12.5px;line-height:1.6}
+/* Drawer + modal */
+.overlay{position:fixed;inset:0;background:rgba(8,18,36,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-bottom:1px solid var(--line)}
+.dhead b{font-size:17px;color:var(--navy)}
+.x{border:0;background:#eef1f6;width:34px;height:34px;border-radius:50%;font-size:16px;font-weight:800;color:var(--navy)}
+.dbody{flex:1;overflow-y:auto;padding:14px 18px}
+.citem{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ctile{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.ctile svg{width:55%;height:55%}
+.citem .nm{font-weight:700;font-size:13.5px;line-height:1.35}
+.citem .pr{color:var(--mut);font-size:12.5px;margin-top:2px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:8px}
+.qty button{width:27px;height:27px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:900;color:var(--navy)}
+.qty b{min-width:16px;text-align:center}
+.rm{margin-left:auto;border:0;background:none;color:var(--red);font-weight:700;font-size:12.5px}
+.dfoot{border-top:1px solid var(--line);padding:16px 18px;background:#fbfcfe}
+.trow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;color:var(--mut)}
+.trow.total{font-size:17px;font-weight:900;color:var(--navy);border-top:1px dashed var(--line);margin-top:8px;padding-top:11px}
+.free-note{font-size:12px;color:var(--green);font-weight:700;margin:4px 0}
+.wfull{width:100%;margin-top:12px}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:14px}
+.modal.on{display:grid}
+.mbox{background:#fff;border-radius:20px;width:min(680px,100%);max-height:92dvh;overflow-y:auto;position:relative;z-index:2}
+.mclose{position:absolute;top:12px;right:12px;z-index:3}
+.qv{display:grid;grid-template-columns:1fr 1fr}
+.qv .tile{aspect-ratio:auto;min-height:300px}
+.qvbody{padding:24px}
+.qvbody h3{font-size:21px;color:var(--navy);line-height:1.3;margin:5px 0 8px}
+.qvbody p{color:var(--mut);font-size:14px;line-height:1.65}
+.sizes{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.size{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 15px;font-weight:700;font-size:13px}
+.size.on{border-color:var(--navy);background:var(--navy);color:#fff}
+form .frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 13px;font-family:inherit;font-size:14px;outline:0;background:#fff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field .err{border-color:var(--red)!important}
+.payopt{display:flex;gap:11px;border:1.5px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px;cursor:pointer;align-items:flex-start}
+.payopt.on{border-color:var(--gold);background:#fffaf0}
+.payopt b{font-size:14px;display:block}
+.payopt span{font-size:12.5px;color:var(--mut);line-height:1.5;display:block;margin-top:2px}
+.success{text-align:center;padding:36px 26px}
+.success .tick{width:76px;height:76px;border-radius:50%;background:#dcfce7;color:var(--green);font-size:38px;display:grid;place-items:center;margin:0 auto 16px}
+.success h3{font-size:23px;color:var(--navy)}
+.success p{color:var(--mut);line-height:1.7;font-size:14px;margin-top:8px}
+.ordbox{background:#f6f7f9;border:1px dashed var(--line);border-radius:13px;padding:15px;margin:18px 0;text-align:left;font-size:13.5px;line-height:1.9}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;font-size:14px;z-index:120;transition:transform .25s;box-shadow:0 14px 34px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.perks{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .hbar{flex-wrap:wrap}.search{order:3;flex-basis:100%}
+ .hero{padding:26px 20px}.qv{grid-template-columns:1fr}.qv .tile{min-height:210px}
+ form .frow{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}
+ .admin{padding:22px 16px}.cname{font-size:13.5px}.price b{font-size:15px}
+ .hbtn{padding:9px 11px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Demo store &middot; <b>Cash on Delivery</b> available across Pakistan &middot; Free delivery on orders over Rs 5,000</div>
+<header>
+  <div class="wrap">
+    <div class="hbar">
+      <a class="logo" href="#"><span class="mark">N</span><span>Noor Mart<small>Bagisto demo store</small></span></a>
+      <label class="search"><span aria-hidden="true">&#128269;</span><input id="search" type="search" placeholder="Search products… e.g. kurta, earbuds, lamp"></label>
+      <div class="hbtns">
+        <a class="hbtn" href="#admin">Admin preview</a>
+        <button class="hbtn primary" id="cartBtn" type="button">Cart <span class="cartcount" id="cartCount">0</span></button>
+      </div>
+    </div>
+    <nav class="cats" id="cats"></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">New season collection</div>
+    <h1>Pakistan ka apna online store, <span>ghar baithe shopping.</span></h1>
+    <p>Fashion, electronics, home aur beauty — sab kuch ek hi jagah, PKR prices ke sath. Order karein, parcel milne par payment karein. Ye demo dikhata hai ke Bagisto par bana store customer ko kaisa nazar aata hai.</p>
+    <div class="cta">
+      <a class="btn gold" href="#shop">Shop now</a>
+      <a class="btn ghost" href="#admin">See admin panel</a>
+    </div>
+  </section>
+
+  <section class="perks">
+    <div class="perk"><span class="ic">&#128666;</span><div><b>Cash on Delivery</b><span>Parcel milne par payment, poore Pakistan mein</span></div></div>
+    <div class="perk"><span class="ic">&#8617;&#65038;</span><div><b>7-day easy return</b><span>Pasand na aye to asaan wapsi (demo policy)</span></div></div>
+    <div class="perk"><span class="ic">&#128274;</span><div><b>Secure checkout</b><span>COD ya bank transfer, jo asaan lage</span></div></div>
+    <div class="perk"><span class="ic">&#128172;</span><div><b>WhatsApp support</b><span>Order ki madad ke liye direct message</span></div></div>
+  </section>
+
+  <div class="sec-head" id="shop">
+    <div><h2>Products</h2><p id="countLine">Sample products — demo data, asal store mein client ke apne products honge.</p></div>
+    <select class="sort" id="sort" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+  <section class="grid" id="grid"></section>
+
+  <section class="admin" id="admin">
+    <h2>Admin panel preview</h2>
+    <p class="sub">Bagisto mein store owner ko aisa dashboard milta hai — orders, products, sales sab ek jagah. Neeche wale numbers <b>sample demo data</b> hain. Is demo mein jo order aap place karenge, wo is table mein sab se upar nazar ayega.</p>
+    <div class="stats">
+      <div class="stat"><span>Total sales (sample)</span><b>Rs 486,250</b><em>Last 30 days</em></div>
+      <div class="stat"><span>Orders (sample)</span><b id="statOrders">128</b><em>12 pending</em></div>
+      <div class="stat"><span>Products</span><b>12</b><em>4 categories</em></div>
+      <div class="stat"><span>Customers (sample)</span><b>342</b><em>Pakistan bhar se</em></div>
+    </div>
+    <div class="tblwrap">
+    <table>
+      <thead><tr><th>Order</th><th>Customer</th><th>City</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><h4>Noor Mart (Demo)</h4><p>Ye ek demo concept store hai jo dikhata hai ke Bagisto eCommerce platform par bana Pakistani online store kaisa lagega — products, cart, COD checkout aur admin dashboard ke sath.</p></div>
+      <div><h4>Shop</h4><ul><li>Fashion</li><li>Electronics</li><li>Home &amp; Living</li><li>Beauty</li></ul></div>
+      <div><h4>Help</h4><ul><li>Cash on Delivery</li><li>Delivery: 2–4 working days</li><li>7-day return (demo policy)</li><li>WhatsApp support</li></ul></div>
+    </div>
+    <div class="honest"><b>Honest label:</b> Demo concept — Bagisto-style storefront preview. Ye live Bagisto installation nahi hai. Asal Bagisto server par chalta hai (Laravel + MySQL hosting chahiye hoti hai). Is page ka maqsad sirf ye dikhana hai ke store customer aur owner ko kaisa nazar ayega. Tamam products, prices aur orders sample demo data hain.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="dhead"><b>Your Cart</b><button class="x" id="closeDrawer" type="button" aria-label="Close cart">&times;</button></div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfoot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal"><div class="overlay on" data-close></div><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ICONS={
+ kurta:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M9 3h6l3 4-2 2v12H8V9L6 7l3-4z"/><path d="M12 3v18"/></svg>',
+ shawl:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 5c5-2 11 2 16 0v12c-5 2-11-2-16 0V5z"/><path d="M4 17v3M9 18v3M15 18v3M20 17v3"/></svg>',
+ shoes:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 16c4 0 6-1 8-4l2-3 3 3c2 1 4 2 5 2v3H3v-1z"/><path d="M3 20h18"/></svg>',
+ bag:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+ buds:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="8" cy="8" r="3.4"/><path d="M8 11v7a2 2 0 0 0 4 0"/><circle cx="17" cy="8" r="3.4"/><path d="M17 11v7a2 2 0 0 1-4 0"/></svg>',
+ watch:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 7V3h4v4M10 21v-4h4v4M12 10v2l1.6 1.6"/></svg>',
+ speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="7" y="3" width="10" height="18" rx="2"/><circle cx="12" cy="14" r="3.4"/><circle cx="12" cy="7.4" r="1.1"/></svg>',
+ lamp:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M8 3h8l3 8H5L8 3z"/><path d="M12 11v7M8 21h8M12 18v3"/></svg>',
+ bedding:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18M3 21v-3M21 21v-3M6 10V7h12v3"/></svg>',
+ kettle:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 21h10l1-12H6L7 21z"/><path d="M9 9V6a3 3 0 0 1 6 0v3M18 12l3-2"/></svg>',
+ oil:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M10 3h4M11 3v4l-2 3v10a1.6 1.6 0 0 0 1.6 1.6h2.8A1.6 1.6 0 0 0 15 20V10l-2-3V3"/><path d="M9 15h6"/></svg>',
+ cream:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M6 10h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9z"/><path d="M5 10V7h14v3M9 15h6"/></svg>'
+};
+const PRODUCTS=[
+ {id:1,name:"Men's Premium Cotton Kurta — Navy",cat:"Fashion",price:3450,old:4500,icon:"kurta",bg:"linear-gradient(135deg,#1e3a5f,#3b6ea5)",desc:"Soft cotton, neat stitching, Eid aur rozana pehnne ke liye. Sizes S se XL tak.",sizes:["S","M","L","XL"]},
+ {id:2,name:"Women's Embroidered Shawl — Maroon",cat:"Fashion",price:2199,old:2999,icon:"shawl",bg:"linear-gradient(135deg,#7f1d2d,#b23a48)",desc:"Halki garam shawl, kinari par embroidery. Sardiyon ke liye behtareen.",sizes:["Standard"]},
+ {id:3,name:"Running Shoes — White/Grey",cat:"Fashion",price:4999,old:6500,icon:"shoes",bg:"linear-gradient(135deg,#475569,#94a3b8)",desc:"Halke aur comfortable, daily walk aur running dono ke liye.",sizes:["40","41","42","43","44"]},
+ {id:4,name:"Ladies Handbag — Tan Brown",cat:"Fashion",price:3899,old:0,icon:"bag",bg:"linear-gradient(135deg,#92600f,#c9a227)",desc:"Mazboot zip, andar mobile pocket, har outfit ke sath match.",sizes:["Standard"],isNew:true},
+ {id:5,name:"Wireless Earbuds Pro — Bluetooth 5.3",cat:"Electronics",price:2799,old:3999,icon:"buds",bg:"linear-gradient(135deg,#111827,#374151)",desc:"Clear sound, 24 ghante case battery, calls ke liye mic built-in.",sizes:["Black","White"]},
+ {id:6,name:"Smart Watch Series 9 — AMOLED",cat:"Electronics",price:6499,old:8999,icon:"watch",bg:"linear-gradient(135deg,#0f766e,#14b8a6)",desc:"Call, heart-rate aur sleep tracking. Urdu notifications support.",sizes:["Black","Silver"]},
+ {id:7,name:"Bluetooth Speaker — Deep Bass",cat:"Electronics",price:3599,old:0,icon:"speaker",bg:"linear-gradient(135deg,#5b21b6,#8b5cf6)",desc:"12 ghante playtime, USB aur memory card dono chalte hain.",sizes:["Black"],isNew:true},
+ {id:8,name:"Table Lamp — Warm Light, Wooden Base",cat:"Home & Living",price:1899,old:2600,icon:"lamp",bg:"linear-gradient(135deg,#b45309,#f59e0b)",desc:"Bed side ke liye naram roshni, bijli kam kharch karti hai.",sizes:["Standard"]},
+ {id:9,name:"Cotton Bed Sheet Set — King Size",cat:"Home & Living",price:4299,old:5500,icon:"bedding",bg:"linear-gradient(135deg,#155e75,#0891b2)",desc:"2 pillow covers ke sath, rang pakka, dhone par kharab nahi hota.",sizes:["Double","King"]},
+ {id:10,name:"Electric Kettle 1.8L — Steel",cat:"Home & Living",price:3150,old:4200,icon:"kettle",bg:"linear-gradient(135deg,#334155,#64748b)",desc:"Chai 3 minute mein tayyar, auto cut-off safety ke sath.",sizes:["1.8L"]},
+ {id:11,name:"Black Seed Hair Oil 100ml",cat:"Beauty",price:999,old:1400,icon:"oil",bg:"linear-gradient(135deg,#14532d,#22c55e)",desc:"Kalwanji ka tail, baalon ki jaron ko mazboot karne ke liye. (Sample product)",sizes:["100ml","200ml"]},
+ {id:12,name:"Vitamin C Face Cream 50g",cat:"Beauty",price:1249,old:0,icon:"cream",bg:"linear-gradient(135deg,#be185d,#f472b6)",desc:"Rozana istemal ke liye halki cream, har skin type ke liye. (Sample product)",sizes:["50g"],isNew:true}
+];
+const SAMPLE_ORDERS=[
+ {no:"#NM-1042",cust:"Ahmed Raza",city:"Lahore",total:7248,pay:"COD",status:"Pending"},
+ {no:"#NM-1041",cust:"Fatima Noor",city:"Karachi",total:3899,pay:"Bank Transfer",status:"Shipped"},
+ {no:"#NM-1040",cust:"Usman Ali",city:"Islamabad",total:12499,pay:"COD",status:"Delivered"},
+ {no:"#NM-1039",cust:"Ayesha Khan",city:"Faisalabad",total:2199,pay:"COD",status:"Delivered"}
+];
+let cat="All",query="",sortBy="featured";
+let cart=[]; // {id,size,qty}
+const $=s=>document.querySelector(s);
+const fmt=n=>"Rs "+n.toLocaleString("en-PK");
+const byId=id=>PRODUCTS.find(p=>p.id===id);
+
+function renderCats(){
+ const cats=["All",...new Set(PRODUCTS.map(p=>p.cat))];
+ $("#cats").innerHTML=cats.map(c=>'<button type="button" class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>').join("");
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;renderCats();renderGrid();});
+}
+function visible(){
+ let list=PRODUCTS.filter(p=>(cat==="All"||p.cat===cat)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(query));
+ if(sortBy==="low")list=[...list].sort((a,b)=>a.price-b.price);
+ if(sortBy==="high")list=[...list].sort((a,b)=>b.price-a.price);
+ if(sortBy==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+ return list;
+}
+function renderGrid(){
+ const list=visible();
+ $("#countLine").textContent=list.length+" products dikhai de rahe hain — sample demo data, asal store mein client ke apne products honge.";
+ $("#grid").innerHTML=list.length?list.map(p=>{
+  const off=p.old?Math.round((1-p.price/p.old)*100):0;
+  return '<article class="card"><div class="tile" style="background:'+p.bg+'">'
+   +(off?'<span class="badge">-'+off+'%</span>':p.isNew?'<span class="badge new">NEW</span>':"")
+   +ICONS[p.icon]+'</div><div class="cbody"><span class="ccat">'+p.cat+'</span>'
+   +'<div class="cname">'+p.name+'</div><p class="cdesc">'+p.desc+'</p>'
+   +'<div class="price"><b>'+fmt(p.price)+'</b>'+(p.old?'<s>'+fmt(p.old)+'</s>':"")+'</div>'
+   +'<div class="cbtns"><button type="button" class="add" data-add="'+p.id+'">Add to Cart</button>'
+   +'<button type="button" class="view" data-view="'+p.id+'">Details</button></div></div></article>';
+ }).join(""):'<div class="empty"><b>Koi product nahi mila.</b><br>Search ya category badal kar dobara dekhein.</div>';
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(+b.dataset.add,byId(+b.dataset.add).sizes[0],1));
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>quickView(+b.dataset.view));
+}
+function cartQty(){return cart.reduce((s,i)=>s+i.qty,0)}
+function cartSubtotal(){return cart.reduce((s,i)=>s+byId(i.id).price*i.qty,0)}
+function deliveryFee(){const s=cartSubtotal();return s===0||s>=5000?0:250}
+function addToCart(id,size,qty){
+ const found=cart.find(i=>i.id===id&&i.size===size);
+ if(found)found.qty+=qty;else cart.push({id,size,qty});
+ renderCart();toast(byId(id).name.split("—")[0].trim()+" cart mein add ho gaya");
+}
+function renderCart(){
+ $("#cartCount").textContent=cartQty();
+ if(!cart.length){
+  $("#cartBody").innerHTML='<div class="empty"><b>Cart khaali hai.</b><br>Products mein se kuch pasand karke Add to Cart dabayein.</div>';
+  $("#cartFoot").innerHTML="";return;
+ }
+ $("#cartBody").innerHTML=cart.map((i,idx)=>{const p=byId(i.id);return '<div class="citem">'
+  +'<div class="ctile" style="background:'+p.bg+'">'+ICONS[p.icon]+'</div><div style="flex:1;min-width:0">'
+  +'<div class="nm">'+p.name+'</div><div class="pr">'+fmt(p.price)+' &middot; Size/Option: '+i.size+'</div>'
+  +'<div class="qty"><button type="button" data-dec="'+idx+'" aria-label="Kam karein">−</button><b>'+i.qty+'</b>'
+  +'<button type="button" data-inc="'+idx+'" aria-label="Zyada karein">+</button>'
+  +'<button type="button" class="rm" data-rm="'+idx+'">Remove</button></div></div>'
+  +'<b style="font-size:13.5px">'+fmt(p.price*i.qty)+'</b></div>';}).join("");
+ const sub=cartSubtotal(),fee=deliveryFee();
+ $("#cartFoot").innerHTML=(fee===0?'<div class="free-note">&#10003; Aapki delivery FREE hai (Rs 5,000 se zyada order)</div>'
+   :'<div class="free-note" style="color:var(--mut)">'+fmt(5000-sub)+' aur add karein, delivery free ho jayegi</div>')
+  +'<div class="trow"><span>Subtotal</span><span>'+fmt(sub)+'</span></div>'
+  +'<div class="trow"><span>Delivery</span><span>'+(fee?fmt(fee):"FREE")+'</span></div>'
+  +'<div class="trow total"><span>Total</span><span>'+fmt(sub+fee)+'</span></div>'
+  +'<button type="button" class="btn gold wfull" id="goCheckout">Checkout — Order Karein</button>';
+ document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;renderCart();});
+ document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const i=cart[+b.dataset.dec];i.qty--;if(i.qty<1)cart.splice(+b.dataset.dec,1);renderCart();});
+ document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.rm,1);renderCart();});
+ $("#goCheckout").onclick=checkoutForm;
+}
+function openDrawer(){$("#drawer").classList.add("on");$("#overlay").classList.add("on")}
+function closeAll(){$("#drawer").classList.remove("on");$("#overlay").classList.remove("on");$("#modal").classList.remove("on")}
+$("#cartBtn").onclick=()=>{renderCart();openDrawer();};
+$("#closeDrawer").onclick=closeAll;
+$("#overlay").onclick=closeAll;
+document.addEventListener("click",e=>{if(e.target.hasAttribute&&e.target.hasAttribute("data-close"))closeAll();});
+
+let qvSize="";
+function quickView(id){
+ const p=byId(id);qvSize=p.sizes[0];
+ const off=p.old?Math.round((1-p.price/p.old)*100):0;
+ $("#mbox").innerHTML='<button type="button" class="x mclose" data-close aria-label="Band karein">&times;</button>'
+  +'<div class="qv"><div class="tile" style="background:'+p.bg+'">'+(off?'<span class="badge">-'+off+'%</span>':"")+ICONS[p.icon]+'</div>'
+  +'<div class="qvbody"><span class="ccat">'+p.cat+'</span><h3>'+p.name+'</h3><p>'+p.desc+'</p>'
+  +'<div class="price" style="margin-top:12px"><b style="font-size:23px">'+fmt(p.price)+'</b>'+(p.old?'<s>'+fmt(p.old)+'</s>':"")+'</div>'
+  +'<div style="font-size:12.5px;font-weight:800;color:var(--navy);margin-top:16px">SIZE / OPTION CHUNEIN</div>'
+  +'<div class="sizes">'+p.sizes.map((s,i)=>'<button type="button" class="size'+(i===0?" on":"")+'" data-size="'+s+'">'+s+'</button>').join("")+'</div>'
+  +'<button type="button" class="btn navy wfull" id="qvAdd">Add to Cart — '+fmt(p.price)+'</button>'
+  +'<p style="margin-top:12px;font-size:12.5px">&#128666; Cash on Delivery &middot; 2–4 din mein delivery &middot; 7-day return (demo policy)</p>'
+  +'</div></div>';
+ $("#modal").classList.add("on");
+ document.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{qvSize=b.dataset.size;document.querySelectorAll("[data-size]").forEach(x=>x.classList.toggle("on",x===b));});
+ $("#qvAdd").onclick=()=>{addToCart(id,qvSize,1);closeAll();renderCart();openDrawer();};
+}
+let payMethod="Cash on Delivery";
+function checkoutForm(){
+ if(!cart.length)return;
+ closeAll();
+ const sub=cartSubtotal(),fee=deliveryFee();
+ $("#mbox").innerHTML='<button type="button" class="x mclose" data-close aria-label="Band karein">&times;</button>'
+  +'<div style="padding:26px"><h3 style="font-size:22px;color:var(--navy)">Checkout</h3>'
+  +'<p style="color:var(--mut);font-size:13.5px;margin:5px 0 18px">Apni tafseel likhein — order confirm karke hum WhatsApp par rabta karenge. (Demo hai, asal order nahi jayega.)</p>'
+  +'<form id="coForm" novalidate>'
+  +'<div class="frow"><div class="field"><label>Poora Naam *</label><input name="name" placeholder="e.g. Ahmed Raza" autocomplete="name"></div>'
+  +'<div class="field"><label>Mobile / WhatsApp *</label><input name="phone" placeholder="03xx xxxxxxx" inputmode="tel" autocomplete="tel"></div></div>'
+  +'<div class="field"><label>Poora Address *</label><textarea name="address" rows="2" placeholder="Ghar number, gali, mohalla, qareebi mashhoor jagah"></textarea></div>'
+  +'<div class="frow"><div class="field"><label>Shehar *</label><input name="city" placeholder="e.g. Pakpattan"></div>'
+  +'<div class="field"><label>Note (optional)</label><input name="note" placeholder="Delivery ke liye koi khaas baat"></div></div>'
+  +'<div style="font-size:12.5px;font-weight:800;color:var(--navy);margin:6px 0 10px">PAYMENT KA TAREEQA</div>'
+  +'<div class="payopt on" data-pay="Cash on Delivery"><input type="radio" name="pay" checked><div><b>Cash on Delivery (COD)</b><span>Parcel milne par cash dein — Pakistan mein sab se zyada chalta hai.</span></div></div>'
+  +'<div class="payopt" data-pay="Bank Transfer"><input type="radio" name="pay"><div><b>Bank Transfer</b><span>Order ke baad account tafseel WhatsApp par bheji jayegi.</span></div></div>'
+  +'<div class="ordbox">'+cart.map(i=>{const p=byId(i.id);return p.name+' ('+i.size+') × '+i.qty+' — <b>'+fmt(p.price*i.qty)+'</b>';}).join("<br>")
+  +'<br>Delivery — <b>'+(fee?fmt(fee):"FREE")+'</b><br><span style="font-size:16px">Total — <b>'+fmt(sub+fee)+'</b></span></div>'
+  +'<button type="submit" class="btn gold wfull" style="padding:15px">Order Place Karein — '+fmt(sub+fee)+'</button>'
+  +'</form></div>';
+ $("#modal").classList.add("on");
+ document.querySelectorAll("[data-pay]").forEach(el=>el.onclick=()=>{
+   payMethod=el.dataset.pay;
+   document.querySelectorAll("[data-pay]").forEach(x=>{x.classList.toggle("on",x===el);x.querySelector("input").checked=x===el;});
+ });
+ $("#coForm").onsubmit=e=>{
+  e.preventDefault();
+  const f=e.target;let ok=true;
+  const req={name:v=>v.trim().length>=3,phone:v=>v.replace(/\D/g,"").length>=10,address:v=>v.trim().length>=10,city:v=>v.trim().length>=2};
+  Object.keys(req).forEach(k=>{const inp=f[k];const good=req[k](inp.value);inp.classList.toggle("err",!good);if(!good)ok=false;});
+  if(!ok){toast("Laal wale khane theek se bharein");return;}
+  placeOrder({name:f.name.value.trim(),phone:f.phone.value.trim(),address:f.address.value.trim(),city:f.city.value.trim()});
+ };
+}
+function placeOrder(cust){
+ const sub=cartSubtotal(),fee=deliveryFee(),total=sub+fee;
+ const no="#NM-"+Math.floor(1043+Math.random()*400);
+ const items=cart.map(i=>{const p=byId(i.id);return p.name+" ("+i.size+") × "+i.qty;});
+ SAMPLE_ORDERS.unshift({no,cust:cust.name,city:cust.city,total,pay:payMethod==="Cash on Delivery"?"COD":"Bank Transfer",status:"Pending"});
+ renderOrders();
+ $("#statOrders").textContent=128+(SAMPLE_ORDERS.length-4);
+ $("#mbox").innerHTML='<div class="success"><div class="tick">&#10003;</div>'
+  +'<h3>Order mil gaya, shukriya '+cust.name.split(" ")[0]+'!</h3>'
+  +'<p>Order number <b>'+no+'</b> hai. Hum <b>'+cust.phone+'</b> par WhatsApp karke order confirm karenge, phir parcel 2–4 din mein <b>'+cust.city+'</b> pohnch jayega.</p>'
+  +'<div class="ordbox">'+items.join("<br>")+'<br>Payment: <b>'+payMethod+'</b>'+(payMethod==="Cash on Delivery"?' — parcel milne par <b>'+fmt(total)+'</b> cash dein.':"")
+  +'<br>Total: <b>'+fmt(total)+'</b> (delivery '+(fee?fmt(fee):"FREE")+')</div>'
+  +'<p style="font-size:12.5px">Ye demo order hai — asal paisa ya parcel nahi jayega. Neeche Admin preview mein apna order sab se upar dekhein.</p>'
+  +'<button type="button" class="btn navy" data-close style="margin-top:14px">Shopping jaari rakhein</button></div>';
+ cart=[];renderCart();
+}
+function renderOrders(){
+ $("#ordersBody").innerHTML=SAMPLE_ORDERS.map(o=>'<tr><td><b>'+o.no+'</b></td><td>'+o.cust+'</td><td>'+o.city+'</td><td>'+fmt(o.total)+'</td><td>'+o.pay+'</td><td><span class="pill'+(o.status==="Delivered"?" ok":"")+'">'+o.status+'</span></td></tr>').join("");
+}
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),2400);}
+$("#search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();renderGrid();});
+$("#sort").addEventListener("change",e=>{sortBy=e.target.value;renderGrid();});
+renderCats();renderGrid();renderCart();renderOrders();
+</script>
+</body>
+</html>
