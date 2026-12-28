@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bravo Cleaning Services | House Cleaning in Charlotte, NC — Demo Concept</title><meta name="description" content="Demo concept: house cleaning in Charlotte, NC — recurring plans, deep cleaning and move-in/out cleans with flat-rate quotes.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#14312e;background:#fbfaf7;line-height:1.6;overflow-x:hidden}
+:root{--teal:#0e4f4a;--teal2:#12766c;--aqua:#d9efe9;--sand:#f3ead9;--gold:#c9a24b;--ink:#14312e}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:50;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid #e5e0d2}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-family:Georgia,serif;font-size:1.35rem;font-weight:700;color:var(--teal);text-decoration:none}
+.logo span{color:var(--gold)}
+nav.links{display:flex;gap:26px}nav.links a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;border:2px solid var(--teal);transition:.2s}
+.btn:hover{background:var(--teal2)}.btn.ghost{background:transparent;color:var(--teal)}.btn.ghost:hover{background:var(--aqua)}
+.hero{background:linear-gradient(135deg,var(--teal) 0%,#0a3a37 70%);color:#fff;padding:74px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-140px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,75,.35),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;position:relative;z-index:1}
+.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;color:#bfe3da;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.12;margin:14px 0}
+h1 em{color:#e8c97a;font-style:italic}
+.hero p{color:#d7ece7;max-width:540px;font-size:1.05rem}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.hero .btn{background:var(--gold);border-color:var(--gold);color:#21301f}.hero .btn.ghost{background:transparent;color:#fff;border-color:#9fc9c0}
+.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:38px;border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+.trust div b{display:block;font-family:Georgia,serif;font-size:1.4rem;color:#e8c97a}.trust div span{font-size:.82rem;color:#bfe3da}
+.card-visual{background:#fff;color:var(--ink);border-radius:20px;padding:26px;box-shadow:0 24px 50px rgba(0,0,0,.25)}
+.card-visual h3{font-family:Georgia,serif;color:var(--teal);margin-bottom:12px}
+.check{list-style:none}.check li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid #eee7d6}
+.check li:before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:50%;background:var(--aqua);color:var(--teal);font-weight:800;text-align:center;line-height:22px;font-size:.8rem}
+section{padding:72px 0}.sec-head{max-width:680px;margin-bottom:40px}
+h2{font-family:Georgia,serif;font-size:clamp(1.7rem,3.4vw,2.4rem);color:var(--teal);line-height:1.2;margin:10px 0}
+.sec-head p{color:#4c625e}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.svc{background:#fff;border:1px solid #e8e2d0;border-radius:18px;padding:28px;transition:.2s}.svc:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(14,79,74,.12)}
+.svc .ico{width:52px;height:52px;border-radius:14px;background:var(--aqua);display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+.svc h3{font-family:Georgia,serif;color:var(--teal);margin-bottom:8px}.svc p{color:#4c625e;font-size:.95rem}
+.svc .from{margin-top:14px;font-weight:800;color:var(--gold)}
+.alt{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:#fff;border-radius:18px;padding:26px}.step b.num{font-family:Georgia,serif;font-size:2rem;color:var(--gold)}
+.price{background:#fff;border:1px solid #e8e2d0;border-radius:20px;padding:30px}.price.pop{border:2px solid var(--teal);position:relative}
+.price .tag{position:absolute;top:-14px;left:24px;background:var(--gold);color:#21301f;font-weight:800;font-size:.75rem;padding:4px 14px;border-radius:999px}
+.price h3{font-family:Georgia,serif;color:var(--teal)}.price .amt{font-family:Georgia,serif;font-size:2.2rem;color:var(--ink);margin:10px 0}.price ul{list-style:none;margin:14px 0 22px}.price li{padding:6px 0 6px 26px;position:relative;color:#4c625e}.price li:before{content:"✓";position:absolute;left:0;color:var(--teal2);font-weight:800}
+.reviews{background:var(--teal);color:#fff}.reviews h2{color:#fff}.reviews .sec-head p{color:#bfe3da}
+.rev{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:26px}.rev .stars{color:#e8c97a;letter-spacing:3px}.rev p{color:#e2f0ec;margin:12px 0}.rev b{color:#fff}
+.sample-note{font-size:.8rem;opacity:.75;margin-top:18px}
+.areas{display:flex;flex-wrap:wrap;gap:10px}.areas span{background:#fff;border:1px solid #ddd5bd;padding:8px 18px;border-radius:999px;font-weight:600;font-size:.92rem}
+details{background:#fff;border:1px solid #e8e2d0;border-radius:14px;padding:18px 22px;margin-bottom:12px}summary{font-weight:700;color:var(--teal);cursor:pointer}details p{color:#4c625e;margin-top:10px}
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+form{background:#fff;border-radius:20px;padding:30px;box-shadow:0 18px 40px rgba(14,79,74,.1)}
+label{display:block;font-weight:700;font-size:.88rem;margin:16px 0 6px;color:var(--teal)}
+input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid #d8d2bf;border-radius:10px;font:inherit;background:#fdfcf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal2);border-color:transparent}
+.err{color:#b3261e;font-size:.85rem;margin-top:6px;display:none}
+.success{display:none;background:var(--aqua);border-radius:14px;padding:22px;text-align:center;color:var(--teal);font-weight:700}
+footer{background:#0a3a37;color:#bfe3da;padding:52px 0 110px}footer .logo{color:#fff}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;margin-top:26px}footer a{color:#e8c97a;text-decoration:none}
+.demo-badge{position:fixed;right:18px;bottom:86px;z-index:90;background:var(--gold);color:#21301f;font-weight:800;font-size:.82rem;padding:10px 18px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:bounce 2.2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid #e5e0d2;display:none;padding:10px 14px;gap:10px}
+.sticky-bar a{flex:1;text-align:center;padding:13px;border-radius:999px;font-weight:800;text-decoration:none}
+.sticky-bar .call{border:2px solid var(--teal);color:var(--teal)}.sticky-bar .quote{background:var(--teal);color:#fff}
+@media(max-width:820px){.hero-grid,.quote-grid{grid-template-columns:1fr}nav.links{display:none}.logo{font-size:1.05rem;white-space:nowrap}.nav .btn{padding:10px 16px;font-size:.85rem;white-space:nowrap}.sticky-bar{display:flex}.demo-badge{bottom:150px}section{padding:52px 0}}
+</style></head><body>
+<header><div class="wrap nav"><a class="logo" href="#top">Bravo <span>Cleaning</span></a>
+<nav class="links"><a href="#services">Services</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+<a class="btn" href="#quote">Get a Free Quote</a></div></header>
+<div class="hero" id="top"><div class="wrap hero-grid"><div>
+<div class="eyebrow">Charlotte, North Carolina</div><h1>Charlotte homes, <em>beautifully</em> kept.</h1><p>Bravo Cleaning Services brings dependable recurring and deep cleaning to Charlotte-area homes — easy scheduling, careful teams, honest flat rates. (Demo concept prepared by Wynvera.)</p>
+<div class="cta-row"><a class="btn" href="#quote">Get My Free Quote</a><a class="btn ghost" href="tel:+17047016191">Call (704) 701-6191</a></div>
+<div class="trust"><div><b>Team</b><span>Recurring plans</span></div><div><b>Local</b><span>Charlotte based</span></div><div><b>24h</b><span>Re-clean promise*</span></div></div></div>
+<div class="card-visual"><h3>Every clean includes</h3><ul class="check"><li>Kitchens degreased & sanitised</li><li>Bathrooms scrubbed & disinfected</li><li>Floors vacuumed & mopped</li><li>Mirrors, glass & fixtures polished</li><li>Trash out, linens straightened</li></ul>
+<p style="margin-top:16px;color:#4c625e;font-size:.92rem">*Sample guarantee wording for this demo — final copy confirmed with the business.</p></div>
+</div></div>
+<section id="services"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--teal2)">Our services</div>
+<h2>Cleaning that fits your life, not the other way round</h2><p>Choose a one-time reset or a recurring plan with the same trusted team. Flat, honest pricing — no surprises.</p></div>
+<div class="grid"><div class="svc"><div class="ico">🏠</div><h3>Recurring Cleaning</h3><p>Weekly, bi-weekly or monthly visits from the same trusted team who learn your home.</p><div class="from">From $119 / visit</div></div><div class="svc"><div class="ico">✨</div><h3>Deep Cleaning</h3><p>Top-to-bottom detail: baseboards, grout, inside appliances — the full reset.</p><div class="from">From $249</div></div><div class="svc"><div class="ico">📦</div><h3>Move-In / Move-Out</h3><p>Empty-home cleans that help deposits come back and new keys feel fresh.</p><div class="from">From $279</div></div><div class="svc"><div class="ico">🛎️</div><h3>Airbnb Turnover</h3><p>Hotel-crisp resets between guests, with restock checks and photo updates.</p><div class="from">From $99 / turn</div></div></div></div></section>
+<section class="alt" id="how"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--teal2)">How it works</div>
+<h2>Booked in minutes, sparkling in hours</h2></div><div class="steps">
+<div class="step"><b class="num">01</b><h3>Tell us about your home</h3><p>Answer a few quick questions and get a flat quote — no in-home estimate needed.</p></div>
+<div class="step"><b class="num">02</b><h3>Pick your day</h3><p>Choose a time that suits you. We confirm by text and arrive with all supplies.</p></div>
+<div class="step"><b class="num">03</b><h3>Come home to clean</h3><p>Walk into a fresh, detailed home. Not thrilled? We re-clean free within 24 hours.</p></div>
+</div></div></section>
+<section id="pricing"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--teal2)">Sample pricing</div>
+<h2>Honest, flat-rate packages</h2><p>Sample prices shown for demonstration — your exact quote depends on home size and condition.</p></div>
+<div class="grid"><div class="price"><h3>Essential</h3><div class="amt">$119</div><p>per visit · recurring</p><ul><li>Kitchen & bathrooms detailed</li><li>Floors vacuumed & mopped</li><li>Dusting & mirrors</li><li>Same team each visit</li></ul><a class="btn" href="#quote">Get my quote</a></div><div class="price pop"><span class=tag>Most popular</span><h3>Signature</h3><div class="amt">$159</div><p>per visit · recurring</p><ul><li>Everything in Essential</li><li>Inside fridge & oven rotation</li><li>Baseboards & vents</li><li>Linen change included</li></ul><a class="btn" href="#quote">Get my quote</a></div><div class="price"><h3>Deep Reset</h3><div class="amt">$249</div><p>one-time</p><ul><li>Everything in Signature</li><li>Grout & tile scrub</li><li>Inside cabinets</li><li>Wall spot-cleaning</li></ul><a class="btn" href="#quote">Get my quote</a></div></div></div></section>
+<section class="reviews" id="reviews"><div class="wrap"><div class="sec-head"><div class="eyebrow">Sample reviews</div>
+<h2>Neighbours who come home happy</h2><p>Illustrative sample reviews for this demo layout.</p></div>
+<div class="grid"><div class="rev"><div class="stars">★★★★★</div><p>“They notice things I stopped seeing months ago. Coming home on cleaning day is my favourite feeling.”</p><b>Sample — Sarah M.</b></div><div class="rev"><div class="stars">★★★★★</div><p>“Same team every visit, easy texting, and the house genuinely sparkles. Worth every penny.”</p><b>Sample — David R.</b></div><div class="rev"><div class="stars">★★★★★</div><p>“Booked online in five minutes. The deep clean before our baby arrived was flawless.”</p><b>Sample — Priya K.</b></div></div><p class="sample-note">Sample content — real customer reviews would appear here.</p></div></section>
+<section><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--teal2)">Service areas</div>
+<h2>Proudly cleaning Charlotte, NC</h2><p>Serving Charlotte and nearby communities. (Sample area list for demo.)</p></div><div class="areas"><span>Charlotte</span><span>Huntersville</span><span>Cornelius</span><span>Davidson</span><span>Matthews</span><span>Mint Hill</span><span>Pineville</span><span>Concord</span></div></div></section>
+<section class="alt" id="faq"><div class="wrap"><div class="sec-head"><div class="eyebrow" style="color:var(--teal2)">Questions</div>
+<h2>Everything you're wondering</h2></div><details><summary>Do I need to be home during the clean?</summary><p>Not at all. Most clients give us a key or code. Every team member is background-checked and bonded.</p></details><details><summary>Do you bring your own supplies?</summary><p>Yes — professional, family-safe products and equipment come with us. Prefer your own? Just tell us.</p></details><details><summary>What if I'm not happy with the clean?</summary><p>Tell us within 24 hours and we'll return to re-clean the areas free of charge.</p></details><details><summary>How is pricing calculated?</summary><p>Flat rate by home size and service type, quoted before we start. No hourly surprises.</p></details></div></section>
+<section id="quote"><div class="wrap quote-grid"><div>
+<div class="eyebrow" style="color:var(--teal2)">Free quote</div><h2>Get your flat-rate quote today</h2>
+<p style="color:#4c625e">Tell us about your home and we'll reply with an exact price — usually the same day. No obligation, no pressure.</p>
+<p style="margin-top:20px"><a href="tel:+17047016191">(704) 701-6191</a></p></div>
+<form id="quoteForm" novalidate><h3 style="font-family:Georgia,serif;color:var(--teal)">Request my quote</h3>
+<label for="name">Your name</label><input id="name" required placeholder="Jane Smith">
+<label for="phone">Phone</label><input id="phone" required placeholder="(555) 123-4567">
+<label for="service">Service</label><select id="service"><option>Recurring cleaning</option><option>Deep cleaning</option><option>Move-in / move-out</option><option>Airbnb turnover</option></select>
+<label for="beds">Bedrooms</label><select id="beds"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5+</option></select>
+<label for="msg">Anything we should know?</label><textarea id="msg" rows="3" placeholder="Pets, priorities, timing…"></textarea>
+<div class="err" id="err">Please add your name and a valid phone number.</div>
+<button class="btn" type="submit" style="width:100%;margin-top:20px;cursor:pointer;font:inherit">Send My Free Quote Request</button>
+<div class="success" id="success">Thank you! Your request is in — we'll be in touch shortly. ✓</div>
+</form></div></section>
+<footer><div class="wrap"><a class="logo" href="#top">Bravo <span>Cleaning</span></a>
+<div class="foot-grid"><div><p>Dependable residential cleaning across the Charlotte, North Carolina area.</p></div>
+<div><b>Contact</b><p><a href="tel:+17047016191">(704) 701-6191</a></p></div>
+<div><b>Services</b><p>Recurring · Deep clean<br>Move-in/out · Airbnb</p></div></div>
+<p style="margin-top:34px;font-size:.85rem;opacity:.8">© Bravo Cleaning Services — Demo website concept by Wynvera. Sample content shown.</p>
+</div></footer>
+<div class="demo-badge">Demo by Wynvera</div>
+<div class="sticky-bar"><a class="call" href="tel:+17047016191">Call Now</a><a class="quote" href="#quote">Free Quote</a></div>
+<script>
+document.getElementById('quoteForm').addEventListener('submit',function(e){e.preventDefault();
+var n=document.getElementById('name').value.trim(),p=document.getElementById('phone').value.replace(/\D/g,'');
+if(n.length<2||p.length<7){document.getElementById('err').style.display='block';return;}
+document.getElementById('err').style.display='none';
+this.querySelectorAll('input,select,textarea,button').forEach(function(el){el.disabled=true;});
+document.getElementById('success').style.display='block';});
+</script></body></html>
