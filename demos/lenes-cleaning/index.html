@@ -201,6 +201,32 @@ footer a{color:#E4EFE3;text-decoration:none;font-weight:700}
   footer{padding-bottom:150px}
   .calc,.qform{padding:26px 20px}
 }
+
+/* Boss fix 2026-12-29: badge chhota, content na dhake */
+@media(max-width:640px){
+  .demo-badge,.badge{font-size:.66rem!important;padding:6px 11px!important;letter-spacing:.02em;bottom:calc(74px + env(safe-area-inset-bottom))!important;opacity:.88;pointer-events:none}
+  body{padding-bottom:78px}
+}
+
+/* Boss fix 2026-12-29: mobile hero photo pehli screen par */
+@media(max-width:960px){
+  .hero{padding:26px 0 54px}
+  .hero-grid{gap:24px}
+  .hero-photo{order:-1}
+  .arch{aspect-ratio:16/10}
+  .arch-ring{display:none}
+  .glass{position:static;width:100%;margin-top:14px}
+  .hero h1{font-size:2.15rem;margin-bottom:12px}
+  .hero p.lead{font-size:1.02rem;margin-bottom:20px}
+}
+
+@media(max-width:960px){
+  .hero-grid{display:flex;flex-direction:column}
+  .hero-photo{display:contents}
+  .arch{order:1;aspect-ratio:16/9}
+  .hero-grid>div:first-child{order:2}
+  .glass{order:3;margin-top:0}
+}
 </style>
 </head>
 <body>
